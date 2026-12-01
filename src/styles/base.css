@@ -1,0 +1,96 @@
+/* Keep element dimensions predictable when padding and borders are added. */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+
+	background-color: var(--colour-background);
+	color: var(--colour-text);
+
+	font-family: var(--font-body);
+	font-size: var(--text-body);
+	line-height: var(--line-height-body);
+}
+
+h1,
+h2,
+h3,
+h4 {
+	color: var(--colour-heading);
+	font-family: var(--font-heading);
+	line-height: 1.2;
+}
+
+h1 {
+	font-size: var(--text-heading);
+}
+
+h2 {
+	font-size: var(--text-section);
+}
+
+/* Avoid excessively long lines in lesson content. */
+p {
+	max-width: var(--reading-width);
+}
+
+a {
+	color: var(--colour-accent);
+	text-underline-offset: 0.2em;
+}
+
+a:hover {
+	text-decoration-thickness: 0.15em;
+}
+
+/* Keep keyboard focus visible without relying on colour alone. */
+:where(a, button, input, select, textarea, summary):focus-visible {
+	outline: 3px solid var(--colour-focus);
+	outline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+/* Skip link appears when reached using the keyboard. */
+.skip-link {
+	position: absolute;
+	top: -10rem;
+	left: var(--space-2);
+	z-index: 100;
+
+	padding: var(--space-1) var(--space-2);
+
+	background-color: var(--colour-accent);
+	color: var(--colour-background);
+	font-weight: 700;
+}
+
+.skip-link:focus {
+	top: var(--space-2);
+}
+
+/* Respect the user's preference to reduce unnecessary movement. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

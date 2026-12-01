@@ -1,0 +1,32 @@
+:root {
+	/* Colours agreed for the initial 4Learn design. */
+	--colour-background: #0d0e0f;
+	--colour-surface: #191a1c;
+	--colour-accent: #e5bc65;
+	--colour-heading: #f4ebdc;
+	--colour-text: #e5e5e5;
+
+	/* Focus should remain easy to identify during keyboard use. */
+	--colour-focus: #e5bc65;
+
+	/* The fonts have suitable system fallbacks until they are loaded. */
+	--font-heading: "Newsreader", Georgia, serif;
+	--font-body: "Source Sans 3", Arial, sans-serif;
+
+	--text-small: 1rem;
+	--text-body: 1.125rem;
+	--text-heading: 2.25rem;
+	--text-section: 1.5rem;
+
+	--line-height-body: 1.6;
+
+	--content-width: 75rem;
+	--reading-width: 70ch;
+
+	--space-1: 0.5rem;
+	--space-2: 1rem;
+	--space-3: 1.5rem;
+	--space-4: 2rem;
+
+	--border-radius: 0.5rem;
+}
