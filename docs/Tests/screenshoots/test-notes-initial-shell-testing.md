@@ -1,5 +1,9 @@
 # 4Learn – Initial Application Shell Testing
 
+**Test date:** 1 December 2026  
+**Environment:** Windows, Microsoft Edge, VS Code Live Server  
+**Branch:** `feat/shared-foundation`
+
 ## 1. Purpose
 
 These initial checks cover the first working version of the 4Learn application shell. At this stage, the application uses JavaScript ES Modules to display a shared header and a basic Home view.
@@ -8,13 +12,14 @@ This is an early functional check, not a complete accessibility evaluation. The 
 
 ## 2. Test Results
 
-| Test ID | Test                   | Expected Result                                                                                    | Status |
-| ------- | ---------------------- | -------------------------------------------------------------------------------------------------- | ------ |
-| AS-01   | Initial module loading | Header and Home content appear without JavaScript errors                                           | Pass   |
-| AS-02   | Centralised UI text    | Changing a label in `en.js` updates the displayed navigation text after reloading                  | Pass   |
-| AS-03   | Keyboard navigation    | Navigation links can be reached using Tab                                                          | Pass   |
-| AS-04   | Current page indicator | Home link has `aria-current="page"`                                                                | Pass   |
-| AS-05   | Skip link behaviour    | Activating the skip link moves keyboard focus to the main content without interfering with routing | Pass   |
+| Test ID | Test                   | Expected Result                                                                   | Status  |
+| ------- | ---------------------- | --------------------------------------------------------------------------------- | ------- |
+| AS-01   | Initial module loading | Header and Home content appear without JavaScript errors                          | Pass    |
+| AS-02   | Centralised UI text    | Changing a label in `en.js` updates the displayed navigation text after reloading | Pass    |
+| AS-03   | Keyboard navigation    | Navigation links can be reached using Tab                                         | Pass    |
+| AS-04   | Current page indicator | Home link has `aria-current="page"`                                               | Pass    |
+| AS-05   | Skip link focus        | Activating the skip link moves keyboard focus to main-content                     | Pass    |
+| AS-06   | Skip link and routing  | Skip link does not interfere with hash-based navigation                           | Pending |
 
 ## 3. Evidence
 
