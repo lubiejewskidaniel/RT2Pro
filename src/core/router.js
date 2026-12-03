@@ -73,7 +73,9 @@ function updateNavigation(path) {
 	}
 }
 
-export function startRouter() {
+// Router now accepts a callback so other parts of the app can react when the user moves between pages.
+// I chose this way to keep breadcrumb updates separate from the routing logic itself.
+export function startRouter(onRouteChange) {
 	function renderCurrentRoute(moveFocus = false) {
 		const path = getCurrentRoute();
 		// I am now using the route matching function instead of looking up exact URLs only. This allows the router to recognise lesson and
@@ -92,6 +94,7 @@ export function startRouter() {
 				notFoundRoute.renderView();
 				updateNavigation(path);
 				document.title = `${notFoundRoute.title} | 4Learn`;
+				onRouteChange?.(path); // Let the shared layout know which page is now being displayed.
 
 				if (moveFocus) {
 					document.getElementById("main-content")?.focus();
@@ -106,6 +109,7 @@ export function startRouter() {
 		route.renderView(route.params);
 		updateNavigation(path);
 		document.title = `${route.title} | 4Learn`;
+		onRouteChange?.(path); // also here I want to let shared layout know which page is being displayed.
 
 		// Focus changes only after navigation, not on the first page load.
 		if (moveFocus) {

@@ -21,12 +21,10 @@
 
     <header id="site-header" class="site-header"></header>
 
-    <!-- The router updates the breadcrumb trail when the page changes. -->
-    <div class="site-container">
-        <nav id="breadcrumbs" class="breadcrumbs" hidden></nav>
-    </div>
-
     <main id="main-content" tabindex="-1">
+        <!-- Breadcrumbs stay separate so they can be updated without changing the page content. -->
+        <div id="breadcrumb-container" class="site-container"></div>
+
         <!-- Page content changes here while the shared layout stays in place. -->
         <div id="app-view" class="site-container"></div>
     </main>

@@ -94,6 +94,44 @@ main {
 	padding-block: var(--space-3);
 }
 
+/* Breadcrumbs sit above the page heading, but should stay subtle
+   enough not to compete with the main navigation. */
+.breadcrumbs {
+	margin: 1.5rem 0 1rem;
+	font-size: 0.9rem;
+}
+
+.breadcrumbs ol {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.breadcrumbs li {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.breadcrumbs li + li::before {
+	content: "/";
+	color: var(--color-text-muted, #a9a9a9);
+}
+
+.breadcrumbs a {
+	color: var(--color-accent, #e5bc65);
+	text-decoration: underline;
+	text-underline-offset: 0.2rem;
+}
+
+.breadcrumbs [aria-current="page"] {
+	color: var(--color-text, #e5e5e5);
+}
+
 /* Let navigation use a full row on narrower screens. */
 @media (max-width: 48rem) {
 	.site-header .site-container {

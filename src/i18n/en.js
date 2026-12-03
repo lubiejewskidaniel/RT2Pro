@@ -37,4 +37,9 @@ export const en = {
 			backHome: "Return to Home Page",
 		},
 	},
+	breadcrumbs: {
+		label: "Breadcrumb navigation",
+		lesson: "Lesson",
+		quiz: "Quiz",
+	},
 };

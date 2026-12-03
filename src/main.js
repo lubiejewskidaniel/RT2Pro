@@ -1,6 +1,7 @@
 import { en } from "./i18n/en.js";
 import { renderHeader } from "./components/header.js";
 import { registerRoute, startRouter } from "./core/router.js";
+import { renderBreadcrumbs } from "./components/breadcrumbs.js";
 
 renderHeader();
 
@@ -21,6 +22,70 @@ if (skipLink) {
 }
 
 const appView = document.getElementById("app-view");
+
+// I decided to keep breadcrumbs outside the main page view.
+// This way, switching pages won't interfere with the navigation trail.
+const breadcrumbContainer = document.getElementById("breadcrumb-container");
+
+function updateBreadcrumbs(items) {
+	breadcrumbContainer.replaceChildren(
+		...(items.length > 1 ? [renderBreadcrumbs(items)] : []),
+	);
+}
+
+// Not every page needs a long navigation trail.
+// For the main sections I only need a link back to Home an the name of the current page.
+// Lesson and quiz pages will need a few extra levels which I will handle separately.
+function getBreadcrumbItems(path) {
+	const home = {
+		label: en.navigation.home,
+		path: "home",
+	};
+
+	const mainPages = {
+		home: en.navigation.home,
+		lessons: en.navigation.lessons,
+		progress: en.navigation.progress,
+		settings: en.navigation.settings,
+	};
+
+	if (path === "home") {
+		return [home];
+	}
+
+	if (mainPages[path]) {
+		return [home, { label: mainPages[path], path }];
+	}
+
+	// A lesson sits inside the Lessons section, so its breadcrumb should lead back through the library rather than straight to Home.
+	// For now, I am using the URL identifier as a temporary label until the team connects the actual lesson titles.
+	if (path.startsWith("lesson/")) {
+		const slug = path.slice("lesson/".length);
+
+		return [
+			home,
+			{ label: en.navigation.lessons, path: "lessons" },
+			{ label: slug.replaceAll("-", " "), path },
+		];
+	}
+
+	// Quizzes belong to individual lessons, so I want the breadcrumb trail to reflect that relationship.
+	// Users should be able to return to the lesson or the library without relying on the browser's Back button.
+	if (path.startsWith("quiz/")) {
+		const slug = path.slice("quiz/".length);
+
+		return [
+			home,
+			{ label: en.navigation.lessons, path: "lessons" },
+			{ label: slug.replaceAll("-", " "), path: `lesson/${slug}` },
+			{ label: en.breadcrumbs.quiz, path },
+		];
+	}
+
+	// Invalid address should still give users a clear way back. I am adding Home to the breadcrumb trail so the 404 page
+	// does not leave them without a useful navigation option.
+	return [home, { label: en.pages.notFound.title, path }];
+}
 
 function renderHome() {
 	const title = document.createElement("h1");
@@ -109,4 +174,8 @@ registerRoute(
 	en.navigation.lessons,
 );
 
-startRouter();
+// Breadcrumbs now should follow the current route  rather than being managed separately by each page.
+// This also means the rest of the team won't need to update them manually in their own views.
+startRouter((path) => {
+	updateBreadcrumbs(getBreadcrumbItems(path));
+});
