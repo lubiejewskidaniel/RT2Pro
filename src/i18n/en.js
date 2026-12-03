@@ -30,5 +30,11 @@ export const en = {
 			description:
 				"Explore short lessons and quizzes covering everyday digital skills.",
 		},
+		notFound: {
+			title: "Page not found",
+			description:
+				"We really sorry, but we couldn't find the page you're looking for.",
+			backHome: "Return to Home Page",
+		},
 	},
 };

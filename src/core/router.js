@@ -34,7 +34,24 @@ export function startRouter() {
 		const path = getCurrentRoute();
 		const route = routes.get(path);
 
+		// At this stage, I am adding basic handling for routes that do not exist.
+		// Previously, the router would simply stop and leave the previous page visible.
+		// I have changed this so the application can display a 404 page instead,
+		// update the page title and manage focus when navigating to an invalid URL.
+		// I am keeping the original URL so the user can see which route was requested.
 		if (!route) {
+			const notFoundRoute = routes.get("404");
+
+			if (notFoundRoute) {
+				notFoundRoute.renderView();
+				updateNavigation(path);
+				document.title = `${notFoundRoute.title} | 4Learn`;
+
+				if (moveFocus) {
+					document.getElementById("main-content")?.focus();
+				}
+			}
+
 			return;
 		}
 
