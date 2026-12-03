@@ -13,7 +13,7 @@ export const en = {
 		progress: "My Progress",
 		settings: "Settings",
 		privacy: "Privacy & Storage",
-		accessibility: "Accessibility",
+		accessibility: "Accessibility Statement",
 		about: "About",
 	},
 
@@ -22,6 +22,14 @@ export const en = {
 		mainNavigation: "Main navigation",
 		footerNavigation: "Footer navigation",
 		breadcrumbNavigation: "Breadcrumb",
+	},
+
+	footer: {
+		description: "Accessible learning for a safer digital world.",
+		supportingText:
+			"Learn at your own pace. Build confidence with everyday digital skills.",
+		informationHeading: "Information",
+		attribution: "University of Hertfordshire student project",
 	},
 
 	pages: {

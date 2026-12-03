@@ -62,7 +62,9 @@ export function navigate(path) {
 }
 
 function updateNavigation(path) {
-	const links = document.querySelectorAll(".main-navigation a");
+	const links = document.querySelectorAll(
+		".main-navigation a, .footer-navigation a",
+	);
 
 	for (const link of links) {
 		if (link.getAttribute("href") === `#${path}`) {

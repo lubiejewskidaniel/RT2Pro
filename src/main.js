@@ -3,8 +3,10 @@ import { renderHeader } from "./components/header.js";
 import { registerRoute, startRouter } from "./core/router.js";
 import { renderBreadcrumbs } from "./components/breadcrumbs.js";
 import { registerFeatureRoutes } from "./core/register-feature-routes.js";
+import { renderFooter } from "./components/footer.js";
 
 renderHeader();
+renderFooter();
 
 const skipLink = document.getElementById("skip-link");
 
