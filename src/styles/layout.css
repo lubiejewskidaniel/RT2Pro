@@ -1,0 +1,160 @@
+/* Keep the main page content within a consistent width. */
+.site-container {
+	width: min(100% - 2rem, var(--content-width));
+	margin-inline: auto;
+}
+
+/* Allow the main content to fill the available page height. */
+body {
+	display: flex;
+	flex-direction: column;
+}
+
+main {
+	flex: 1;
+	padding-block: var(--space-4);
+}
+
+/* Shared header and navigation. */
+.site-header {
+	background-color: var(--colour-surface);
+	border-bottom: 1px solid var(--colour-accent);
+}
+
+.site-header .site-container {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	padding-block: var(--space-2);
+}
+
+.site-logo {
+	color: var(--colour-heading);
+	font-family: var(--font-heading);
+	font-size: 1.75rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.main-navigation ul {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--space-1);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Padding gives navigation links a larger clickable area. */
+.main-navigation a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	padding: 0.5rem 0.75rem;
+	border-radius: var(--border-radius);
+	text-decoration: none;
+}
+
+.main-navigation a:hover {
+	background-color: var(--colour-background);
+	text-decoration: underline;
+}
+
+/* The active page is identified by more than colour alone. */
+.main-navigation a[aria-current="page"] {
+	font-weight: 700;
+	text-decoration: underline;
+	text-decoration-thickness: 0.15em;
+	text-underline-offset: 0.35em;
+}
+
+/* Breadcrumbs remain hidden until the router needs them. */
+.breadcrumbs {
+	padding-block: var(--space-2);
+}
+
+.breadcrumbs[hidden] {
+	display: none;
+}
+
+/* Basic footer layout, ready for its component later. */
+.site-footer {
+	background-color: var(--colour-surface);
+}
+
+.site-footer .site-container {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	padding-block: var(--space-3);
+}
+
+/* Breadcrumbs sit above the page heading, but should stay subtle
+   enough not to compete with the main navigation. */
+.breadcrumbs {
+	margin: 1.5rem 0 1rem;
+	font-size: 0.9rem;
+}
+
+.breadcrumbs ol {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.breadcrumbs li {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.breadcrumbs li + li::before {
+	content: "/";
+	color: var(--color-text-muted, #a9a9a9);
+}
+
+.breadcrumbs a {
+	color: var(--color-accent, #e5bc65);
+	text-decoration: underline;
+	text-underline-offset: 0.2rem;
+}
+
+.breadcrumbs [aria-current="page"] {
+	color: var(--color-text, #e5e5e5);
+}
+
+/* Let navigation use a full row on narrower screens. */
+@media (max-width: 48rem) {
+	.site-header .site-container {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.main-navigation {
+		width: 100%;
+	}
+
+	main {
+		padding-block: var(--space-3);
+	}
+}
+
+/* Reduce horizontal spacing when screen width is limited. */
+@media (max-width: 30rem) {
+	.main-navigation ul {
+		gap: 0.25rem;
+	}
+
+	.main-navigation a {
+		padding-inline: 0.5rem;
+	}
+}

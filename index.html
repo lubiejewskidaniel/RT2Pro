@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description"
+        content="4Learn offers short lessons and quizzes to help people build confidence with everyday digital skills.">
+
+    <link rel="stylesheet" href="./src/styles/tokens.css">
+    <link rel="stylesheet" href="./src/styles/base.css">
+    <link rel="stylesheet" href="./src/styles/layout.css">
+
+    <title>4Learn</title>
+</head>
+
+<body>
+    <!-- The label is added from en.js before the link becomes available. -->
+    <a id="skip-link" class="skip-link" href="#main-content" hidden></a>
+
+    <header id="site-header" class="site-header"></header>
+
+    <main id="main-content" tabindex="-1">
+        <!-- Breadcrumbs stay separate so they can be updated without changing the page content. -->
+        <div id="breadcrumb-container" class="site-container"></div>
+
+        <!-- Page content changes here while the shared layout stays in place. -->
+        <div id="app-view" class="site-container"></div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <!-- This message must be implemented and available when JavaScript is disabled. -->
+    <noscript>
+        <p>
+            4Learn requires JavaScript to display its lessons and interactive features.
+            Please enable JavaScript to use the application.
+        </p>
+    </noscript>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
