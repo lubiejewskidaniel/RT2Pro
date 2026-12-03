@@ -134,6 +134,30 @@ registerRoute(
 	en.navigation.settings,
 );
 
+registerRoute(
+	"about",
+	() => {
+		renderTemporaryView(en.navigation.about);
+	},
+	en.navigation.about,
+);
+
+registerRoute(
+	"accessibility",
+	() => {
+		renderTemporaryView(en.navigation.accessibility);
+	},
+	en.navigation.accessibility,
+);
+
+registerRoute(
+	"privacy",
+	() => {
+		renderTemporaryView(en.navigation.privacy);
+	},
+	en.navigation.privacy,
+);
+
 registerRoute("404", renderNotFound, en.pages.notFound.title);
 
 // I have moved the feature routes out of main.js so the team can
