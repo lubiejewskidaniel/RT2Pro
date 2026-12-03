@@ -12,13 +12,15 @@ This is an initial functional and accessibility check. Parameterised routes, unk
 
 ## 2. Test Results
 
-| Test ID | Test               | Expected Result                                                                             | Status |
-| ------- | ------------------ | ------------------------------------------------------------------------------------------- | ------ |
-| RT-01   | Navigation state   | Selecting Lessons displays the correct view, page title and active navigation link          | Pass   |
-| RT-02   | Focus management   | Changing routes moves keyboard focus to the main content                                    | Pass   |
-| RT-03   | Skip link          | Activating the skip link moves focus to the main content without changing the current route | Pass   |
-| RT-04   | Browser history    | Back and Forward restore the correct views and navigation states                            | Pass   |
-| RT-05   | Initial page focus | Opening the application does not automatically move focus to the main content               | Pass   |
+| Test ID | Test               | Expected Result                                                                                          | Status |
+| ------- | ------------------ | -------------------------------------------------------------------------------------------------------- | ------ |
+| RT-01   | Navigation state   | Selecting Lessons displays the correct view, page title and active navigation link                       | Pass   |
+| RT-02   | Focus management   | Changing routes moves keyboard focus to the main content                                                 | Pass   |
+| RT-03   | Skip link          | Activating the skip link moves focus to the main content without changing the current route              | Pass   |
+| RT-04   | Browser history    | Back and Forward restore the correct views and navigation states                                         | Pass   |
+| RT-05   | Initial page focus | Opening the application does not automatically move focus to the main content                            | Pass   |
+| RT-06   | Unknown route      | An invalid URL displays the 404 page, explanation and Return to Home link while keeping the original URL | Pass   |
+| RT-07   | Return to Home     | The link returns to the Home view, updates the URL to #home and highlights Home in the navigation        | Pass   |
 
 ## 3. Evidence
 
@@ -27,6 +29,7 @@ This is an initial functional and accessibility check. Parameterised routes, unk
 | RT01        | `screenshots/RT01-navigation-state.png` | Lessons view with the correct URL, page title and active navigation state |
 | RT02        | `screenshots/RT02-focus-management.png` | My Progress view showing focus on `main-content`                          |
 | RT03        | `screenshots/RT03-skip-link.png`        | Skip link verification showing the correct focus and unchanged route      |
+| RT06        | `screenshots/RT06-unknown-route.png`    | Invalid route showing the 404 page and Return to Home link                |
 
 ## 4. Observations and Limitations
 
