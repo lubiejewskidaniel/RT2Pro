@@ -1,20 +1,28 @@
 import { en } from "./i18n/en.js";
 import { renderHeader } from "./components/header.js";
+import { registerRoute, startRouter } from "./core/router.js";
 
 renderHeader();
 
 const skipLink = document.getElementById("skip-link");
 
 if (skipLink) {
-	// Give the skip link its label before making it available.
 	skipLink.textContent = en.accessibility.skipLink;
 	skipLink.hidden = false;
+
+	// Keep the skip link separate from application hash routes.
+	skipLink.addEventListener("click", (event) => {
+		event.preventDefault();
+
+		const main = document.getElementById("main-content");
+		main?.focus();
+		main?.scrollIntoView();
+	});
 }
 
 const appView = document.getElementById("app-view");
 
-if (appView) {
-	// The Home view is temporary until the router handles page changes.
+function renderHome() {
 	const title = document.createElement("h1");
 	title.textContent = en.pages.home.title;
 
@@ -23,3 +31,39 @@ if (appView) {
 
 	appView.replaceChildren(title, description);
 }
+
+function renderTemporaryView(titleText) {
+	const title = document.createElement("h1");
+	title.textContent = titleText;
+
+	appView.replaceChildren(title);
+}
+
+// Temporary views used to check routing before feature integration.
+registerRoute("home", renderHome, en.navigation.home);
+
+registerRoute(
+	"lessons",
+	() => {
+		renderTemporaryView(en.navigation.lessons);
+	},
+	en.navigation.lessons,
+);
+
+registerRoute(
+	"progress",
+	() => {
+		renderTemporaryView(en.navigation.progress);
+	},
+	en.navigation.progress,
+);
+
+registerRoute(
+	"settings",
+	() => {
+		renderTemporaryView(en.navigation.settings);
+	},
+	en.navigation.settings,
+);
+
+startRouter();

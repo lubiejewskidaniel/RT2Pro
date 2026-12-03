@@ -37,11 +37,6 @@ export function renderHeader() {
 		link.href = item.route;
 		link.textContent = item.label;
 
-		// The router will take over the active link state later.
-		if (item.route === "#home") {
-			link.setAttribute("aria-current", "page");
-		}
-
 		listItem.append(link);
 		list.append(listItem);
 	}
