@@ -1,0 +1,34 @@
+# 4Learn – Router Testing
+
+**Test date:** 3 December 2026  
+**Environment:** Windows, Microsoft Edge, VS Code Live Server  
+**Branch:** `feat/shared-foundation`
+
+## 1. Purpose
+
+These checks cover the initial implementation of the 4Learn hash-based router.
+The tests examine navigation between registered views, active navigation indicators, keyboard focus management, skip link behaviour and browser history.
+This is an initial functional and accessibility check. Parameterised routes, unknown route handling and breadcrumbs have not yet been implemented.
+
+## 2. Test Results
+
+| Test ID | Test               | Expected Result                                                                             | Status |
+| ------- | ------------------ | ------------------------------------------------------------------------------------------- | ------ |
+| RT-01   | Navigation state   | Selecting Lessons displays the correct view, page title and active navigation link          | Pass   |
+| RT-02   | Focus management   | Changing routes moves keyboard focus to the main content                                    | Pass   |
+| RT-03   | Skip link          | Activating the skip link moves focus to the main content without changing the current route | Pass   |
+| RT-04   | Browser history    | Back and Forward restore the correct views and navigation states                            | Pass   |
+| RT-05   | Initial page focus | Opening the application does not automatically move focus to the main content               | Pass   |
+
+## 3. Evidence
+
+| Evidence ID | File                                    | Description                                                               |
+| ----------- | --------------------------------------- | ------------------------------------------------------------------------- |
+| RT01        | `screenshots/RT01-navigation-state.png` | Lessons view with the correct URL, page title and active navigation state |
+| RT02        | `screenshots/RT02-focus-management.png` | My Progress view showing focus on `main-content`                          |
+| RT03        | `screenshots/RT03-skip-link.png`        | Skip link verification showing the correct focus and unchanged route      |
+
+## 4. Observations and Limitations
+
+The initial tests confirmed that navigation state, page titles and keyboard focus were updated after route changes.
+The initial page focus check also showed that the focus state could change following mouse interaction. No automatic focus movement was observed during the final check. Further testing is required for unknown routes, parameterised navigation, breadcrumbs and integration with the learning modules.
