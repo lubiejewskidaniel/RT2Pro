@@ -5,6 +5,50 @@
 
 const routes = new Map();
 
+// This time I am preparing the router to recognise URLs that contain a lesson or quiz identifier.
+// Previously, I could only register fixed routes such as Home or Settings. This change will
+// allow different lessons and quizzes to use the same page structure without creating a separate route for every item.
+// First, I check if the address matches an existing route if not I try to match a route that contains a parameter.
+function findRoute(path) {
+	const exactRoute = routes.get(path);
+
+	if (exactRoute) {
+		return { ...exactRoute, params: {} };
+	}
+
+	for (const [registeredPath, route] of routes) {
+		const routeParts = registeredPath.split("/");
+		const pathParts = path.split("/");
+
+		if (routeParts.length !== pathParts.length) {
+			continue;
+		}
+
+		const params = {};
+		let matches = true;
+
+		for (let i = 0; i < routeParts.length; i++) {
+			if (routeParts[i].startsWith(":")) {
+				if (!pathParts[i]) {
+					matches = false;
+					break;
+				}
+
+				params[routeParts[i].slice(1)] = pathParts[i];
+			} else if (routeParts[i] !== pathParts[i]) {
+				matches = false;
+				break;
+			}
+		}
+
+		if (matches) {
+			return { ...route, params };
+		}
+	}
+
+	return null;
+}
+
 export function registerRoute(path, renderView, title) {
 	routes.set(path, { renderView, title });
 }
@@ -32,7 +76,9 @@ function updateNavigation(path) {
 export function startRouter() {
 	function renderCurrentRoute(moveFocus = false) {
 		const path = getCurrentRoute();
-		const route = routes.get(path);
+		// I am now using the route matching function instead of looking up exact URLs only. This allows the router to recognise lesson and
+		// quiz addresses with different identifiers while keeping the existing Home, Lessons, etc. routes working as before.
+		const route = findRoute(path);
 
 		// At this stage, I am adding basic handling for routes that do not exist.
 		// Previously, the router would simply stop and leave the previous page visible.
@@ -55,7 +101,9 @@ export function startRouter() {
 			return;
 		}
 
-		route.renderView();
+		// This allows the router to pass the lesson or quiz ID
+		// to the function responsible for displaying the correct view.
+		route.renderView(route.params);
 		updateNavigation(path);
 		document.title = `${route.title} | 4Learn`;
 

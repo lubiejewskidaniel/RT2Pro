@@ -87,4 +87,26 @@ registerRoute(
 // display it whenever someone enters an address that does not exist.
 registerRoute("404", renderNotFound, en.pages.notFound.title);
 
+// For testing puproses I am registering here a temporary lesson route to check
+// whether the router correctly passes the lesson identifier to the view.
+// The actual lesson content will be added later by the team.
+registerRoute(
+	"lesson/:slug",
+	(params) => {
+		renderTemporaryView(`Lesson: ${params.slug}`);
+	},
+	en.navigation.lessons,
+);
+
+// I am adding a separate route for quizzes so each lesson can have
+// its own quiz without needing a different page for every topic.
+// For now, I am using a temporary view until the quiz module is ready.
+registerRoute(
+	"quiz/:slug",
+	(params) => {
+		renderTemporaryView(`Quiz: ${params.slug}`);
+	},
+	en.navigation.lessons,
+);
+
 startRouter();
