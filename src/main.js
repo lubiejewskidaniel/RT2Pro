@@ -4,6 +4,9 @@ import { registerRoute, startRouter } from "./core/router.js";
 import { renderBreadcrumbs } from "./components/breadcrumbs.js";
 import { registerFeatureRoutes } from "./core/register-feature-routes.js";
 import { renderFooter } from "./components/footer.js";
+import { renderAccessibilityStatement } from "./components/accessibility-statement.js";
+import { renderAbout } from "./components/about.js";
+import { renderPrivacy } from "./components/privacy.js";
 
 renderHeader();
 renderFooter();
@@ -140,7 +143,7 @@ registerRoute(
 registerRoute(
 	"about",
 	() => {
-		renderTemporaryView(en.navigation.about);
+		appView.replaceChildren(renderAbout());
 	},
 	en.navigation.about,
 );
@@ -148,7 +151,7 @@ registerRoute(
 registerRoute(
 	"accessibility",
 	() => {
-		renderTemporaryView(en.navigation.accessibility);
+		appView.replaceChildren(renderAccessibilityStatement());
 	},
 	en.navigation.accessibility,
 );
@@ -156,7 +159,7 @@ registerRoute(
 registerRoute(
 	"privacy",
 	() => {
-		renderTemporaryView(en.navigation.privacy);
+		appView.replaceChildren(renderPrivacy());
 	},
 	en.navigation.privacy,
 );
