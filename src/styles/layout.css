@@ -207,6 +207,11 @@ main {
 	color: var(--color-text, #e5e5e5);
 }
 
+/* Keep spacing consistent across the informational pages. */
+:is(.accessibility-statement, .about-page, .privacy-page) section + section {
+	margin-top: var(--space-3);
+}
+
 /* Let navigation use a full row on narrower screens. */
 @media (max-width: 48rem) {
 	.site-header .site-container {
