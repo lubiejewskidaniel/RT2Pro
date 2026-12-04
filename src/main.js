@@ -50,6 +50,9 @@ function getBreadcrumbItems(path) {
 		lessons: en.navigation.lessons,
 		progress: en.navigation.progress,
 		settings: en.navigation.settings,
+		about: en.navigation.about,
+		accessibility: en.navigation.accessibility,
+		privacy: en.navigation.privacy,
 	};
 
 	if (path === "home") {
