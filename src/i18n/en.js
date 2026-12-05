@@ -8,18 +8,19 @@ import { footerText } from "./en/footer.js";
 import { accessibilityStatement } from "./en/accessibility-statement.js";
 import { about } from "./en/about.js";
 import { privacy } from "./en/privacy.js";
+import { privacyChoice } from "./en/privacy-choice.js";
 
 export const en = {
 	...common,
 	...navigationText,
 	...pagesText,
 	...footerText,
-	...pagesText,
 
 	pages: {
 		...pagesText.pages,
 		accessibilityStatement,
 		about,
 		privacy,
+		privacyChoice,
 	},
 };
