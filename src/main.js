@@ -13,6 +13,12 @@ import {
 	setStorageConsent,
 	canSaveData,
 } from "./core/storage.js";
+import { initialisePreferences } from "./core/preferences.js";
+import { renderSettings } from "./components/settings.js";
+
+// Apply saved accessibility preferences when the application starts.
+// Without storage consent, the default preferences are used.
+initialisePreferences();
 
 renderHeader();
 renderFooter();
@@ -115,13 +121,6 @@ function renderHome() {
 	appView.replaceChildren(title, description);
 }
 
-function renderTemporaryView(titleText) {
-	const title = document.createElement("h1");
-	title.textContent = titleText;
-
-	appView.replaceChildren(title);
-}
-
 // The 404 view explains the problem and provides a normal link back
 // to Home, which also works with keyboard navigation.
 function renderNotFound() {
@@ -141,10 +140,12 @@ function renderNotFound() {
 // Shared pages remain registered in the main application setup.
 registerRoute("home", renderHome, en.navigation.home);
 
+// Settings uses the shared preferences module so accessibility
+// options can be changed without requiring storage consent.
 registerRoute(
 	"settings",
 	() => {
-		renderTemporaryView(en.navigation.settings);
+		appView.replaceChildren(renderSettings());
 	},
 	en.navigation.settings,
 );

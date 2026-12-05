@@ -64,3 +64,82 @@ export function canSaveData() {
 		return false;
 	}
 }
+
+/*
+  Optional preferences should only be stored when the user has
+  allowed storage. If storage is blocked or unavailable, the
+  application should still work with in-memory preferences.
+*/
+
+const PREFERENCES_KEY = "4learn-preferences";
+
+// Read previously saved preferences only when storage is allowed.
+export function loadSavedPreferences() {
+	if (!canSaveData()) {
+		return null;
+	}
+
+	try {
+		const saved = localStorage.getItem(PREFERENCES_KEY);
+		return saved ? JSON.parse(saved) : null;
+	} catch {
+		return null;
+	}
+}
+
+// Save preferences only when the user has allowed optional storage.
+export function savePreferences(preferences) {
+	if (!canSaveData()) {
+		return false;
+	}
+
+	try {
+		localStorage.setItem(PREFERENCES_KEY, JSON.stringify(preferences));
+		return true;
+	} catch {
+		return false;
+	}
+}
+
+/*
+  I want users to be able to remove their saved preferences without clearing unrelated browser data. 
+  I only remove the key used by 4Learn for preferences. This also allows us to report when the browser prevents
+  the removal instead of incorrectly claiming success.
+*/
+export function removeSavedPreferences() {
+	try {
+		localStorage.removeItem(PREFERENCES_KEY);
+
+		return localStorage.getItem(PREFERENCES_KEY) === null;
+	} catch {
+		return false;
+	}
+}
+
+/*
+  I would like users to be able to change their storage choice in Settings.
+  If they withdraw consent, I also try to remove preferences saved earlier. I keep the results separate because saving the new choice
+  and deleting existing data can fail independently. Application must not claim that data was deleted unless
+  the browser confirms it is no longer stored.
+*/
+export function changeStorageConsent(choice) {
+	if (choice !== "allowed" && choice !== "declined") {
+		return null;
+	}
+
+	const choiceSaved = setStorageConsent(choice);
+
+	if (choice === "declined") {
+		const preferencesRemoved = removeSavedPreferences();
+
+		return {
+			choiceSaved,
+			preferencesRemoved,
+		};
+	}
+
+	return {
+		choiceSaved,
+		storageAvailable: canSaveData(),
+	};
+}

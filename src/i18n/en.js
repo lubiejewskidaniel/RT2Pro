@@ -9,6 +9,7 @@ import { accessibilityStatement } from "./en/accessibility-statement.js";
 import { about } from "./en/about.js";
 import { privacy } from "./en/privacy.js";
 import { privacyChoice } from "./en/privacy-choice.js";
+import { settings } from "./en/settings.js";
 
 export const en = {
 	...common,
@@ -22,5 +23,6 @@ export const en = {
 		about,
 		privacy,
 		privacyChoice,
+		settings,
 	},
 };
