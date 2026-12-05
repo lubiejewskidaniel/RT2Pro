@@ -1,0 +1,71 @@
+/*
+  I kept these styles separate from the shared layout because the privacy choice is a specific feature, not part of every page.
+  Both choices use the same styling so users are not visually pushed towards allowing storage. I have reused the existing design tokens
+  to keep this page consistent with the rest of 4Learn.
+*/
+
+.privacy-choice-page {
+	display: grid;
+	gap: var(--space-2);
+	max-width: var(--reading-width);
+}
+
+.privacy-choice-page h1,
+.privacy-choice-page p {
+	margin: 0;
+}
+
+.privacy-choice-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: var(--space-2);
+	margin-top: var(--space-2);
+}
+
+.privacy-choice-actions button,
+.privacy-choice-feedback button {
+	min-height: 2.75rem;
+	padding: 0.75rem 1rem;
+	border: 2px solid var(--colour-accent);
+	border-radius: var(--border-radius);
+	background-color: var(--colour-surface);
+	color: var(--colour-text);
+	font-weight: 700;
+	text-align: center;
+}
+
+.privacy-choice-actions button {
+	flex: 1 1 14rem;
+}
+
+.privacy-choice-actions button:hover,
+.privacy-choice-feedback button:hover {
+	background-color: var(--colour-accent);
+	color: var(--colour-background);
+}
+
+.privacy-choice-feedback {
+	display: grid;
+	justify-items: start;
+	gap: var(--space-2);
+	padding: var(--space-2);
+	border: 1px solid var(--colour-accent);
+	border-radius: var(--border-radius);
+	background-color: var(--colour-surface);
+}
+
+.privacy-choice-feedback p {
+	margin: 0;
+}
+
+@media (max-width: 40rem) {
+	.privacy-choice-actions {
+		flex-direction: column;
+	}
+
+	.privacy-choice-actions button {
+		flex-basis: auto;
+		width: 100%;
+	}
+}

@@ -1,0 +1,179 @@
+/*
+  I kept the Settings styles separate from the shared layout.
+  Accessibility preferences are applied through data attributes on
+  the html element. This lets the same settings affect the whole
+  application without changing individual components.
+  I reused our existing design tokens and kept keyboard focus styles
+  intact so the options remain consistent with Shared Foundation.
+*/
+
+/* Settings page layout */
+
+.settings-page {
+	display: grid;
+	gap: var(--space-3);
+	max-width: var(--reading-width);
+}
+
+.settings-page > h1,
+.settings-page > p {
+	margin: 0;
+}
+
+.settings-section {
+	display: grid;
+	gap: var(--space-2);
+	padding: var(--space-3);
+	border: 1px solid var(--colour-accent);
+	border-radius: var(--border-radius);
+	background-color: var(--colour-surface);
+}
+
+.settings-section h2 {
+	margin: 0;
+}
+
+.settings-option {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+}
+
+.settings-option input[type="checkbox"] {
+	width: 1.25rem;
+	height: 1.25rem;
+	flex-shrink: 0;
+	accent-color: var(--colour-accent);
+}
+
+.settings-page select,
+.settings-reset {
+	min-height: 2.75rem;
+	padding: 0.6rem 1rem;
+	border: 2px solid var(--colour-accent);
+	border-radius: var(--border-radius);
+	background-color: var(--colour-surface);
+	color: var(--colour-text);
+}
+
+.settings-page select {
+	width: 100%;
+	max-width: 20rem;
+}
+
+.settings-reset {
+	justify-self: start;
+	font-weight: 700;
+}
+
+.settings-reset:hover {
+	background-color: var(--colour-accent);
+	color: var(--colour-background);
+}
+
+.settings-status:empty {
+	display: none;
+}
+
+/* Give both storage choices equal visual prominence. */
+
+.settings-privacy-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}
+
+.settings-privacy-actions button {
+	flex: 1 1 14rem;
+	min-height: 2.75rem;
+	padding: 0.75rem 1rem;
+	border: 2px solid var(--colour-accent);
+	border-radius: var(--border-radius);
+	background-color: var(--colour-surface);
+	color: var(--colour-text);
+	font-weight: 700;
+}
+
+.settings-privacy-actions button:hover {
+	background-color: var(--colour-accent);
+	color: var(--colour-background);
+}
+
+/* Text size preferences */
+
+html[data-text-size="large"] {
+	--text-body: 1.25rem;
+	--text-small: 1.125rem;
+	--text-heading: 2.5rem;
+	--text-section: 1.75rem;
+}
+
+html[data-text-size="extraLarge"] {
+	--text-body: 1.5rem;
+	--text-small: 1.25rem;
+	--text-heading: 3rem;
+	--text-section: 2rem;
+}
+
+/* Increased text spacing */
+
+html[data-text-spacing="true"] {
+	--line-height-body: 1.8;
+	letter-spacing: 0.12em;
+	word-spacing: 0.16em;
+}
+
+html[data-text-spacing="true"] p {
+	margin-bottom: 2em;
+}
+
+/* High contrast */
+
+html[data-high-contrast="true"] {
+	--colour-background: #000000;
+	--colour-surface: #000000;
+	--colour-heading: #ffffff;
+	--colour-text: #ffffff;
+	--colour-accent: #ffdf6b;
+	--colour-focus: #ffdf6b;
+}
+
+/* Simple View */
+
+html[data-simple-view="true"] {
+	--colour-surface: var(--colour-background);
+}
+
+html[data-simple-view="true"] *,
+html[data-simple-view="true"] *::before,
+html[data-simple-view="true"] *::after {
+	animation: none !important;
+	transition: none !important;
+	scroll-behavior: auto !important;
+}
+
+/* Allow controls to reflow on narrow screens */
+
+@media (max-width: 40rem) {
+	.settings-section {
+		padding: var(--space-2);
+	}
+
+	.settings-option {
+		align-items: flex-start;
+	}
+
+	.settings-page select {
+		max-width: 100%;
+	}
+
+	.settings-privacy-actions {
+		flex-direction: column;
+	}
+
+	.settings-privacy-actions button {
+		flex-basis: auto;
+		width: 100%;
+	}
+}
