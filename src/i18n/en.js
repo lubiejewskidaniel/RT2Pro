@@ -1,45 +1,25 @@
 /* Shared English text for the application interface.
-   Keeping it here makes future localisation easier. */
+   Feature-specific text can be kept in separate modules. */
+
+import { common } from "./en/common.js";
+import { navigationText } from "./en/navigation.js";
+import { pagesText } from "./en/pages.js";
+import { footerText } from "./en/footer.js";
+import { accessibilityStatement } from "./en/accessibility-statement.js";
+import { about } from "./en/about.js";
+import { privacy } from "./en/privacy.js";
 
 export const en = {
-	app: {
-		name: "4Learn",
-		homeLabel: "4Learn home",
-	},
-
-	navigation: {
-		home: "Home",
-		lessons: "Lessons",
-		progress: "My Progress",
-		settings: "Settings",
-		privacy: "Privacy & Storage",
-		accessibility: "Accessibility",
-		about: "About",
-	},
-
-	accessibility: {
-		skipLink: "Skip to main content",
-		mainNavigation: "Main navigation",
-		footerNavigation: "Footer navigation",
-		breadcrumbNavigation: "Breadcrumb",
-	},
+	...common,
+	...navigationText,
+	...pagesText,
+	...footerText,
+	...pagesText,
 
 	pages: {
-		home: {
-			title: "Welcome to 4Learn",
-			description:
-				"Explore short lessons and quizzes covering everyday digital skills.",
-		},
-		notFound: {
-			title: "Page not found",
-			description:
-				"We really sorry, but we couldn't find the page you're looking for.",
-			backHome: "Return to Home Page",
-		},
-	},
-	breadcrumbs: {
-		label: "Breadcrumb navigation",
-		lesson: "Lesson",
-		quiz: "Quiz",
+		...pagesText.pages,
+		accessibilityStatement,
+		about,
+		privacy,
 	},
 };

@@ -3,8 +3,13 @@ import { renderHeader } from "./components/header.js";
 import { registerRoute, startRouter } from "./core/router.js";
 import { renderBreadcrumbs } from "./components/breadcrumbs.js";
 import { registerFeatureRoutes } from "./core/register-feature-routes.js";
+import { renderFooter } from "./components/footer.js";
+import { renderAccessibilityStatement } from "./components/accessibility-statement.js";
+import { renderAbout } from "./components/about.js";
+import { renderPrivacy } from "./components/privacy.js";
 
 renderHeader();
+renderFooter();
 
 const skipLink = document.getElementById("skip-link");
 
@@ -48,6 +53,9 @@ function getBreadcrumbItems(path) {
 		lessons: en.navigation.lessons,
 		progress: en.navigation.progress,
 		settings: en.navigation.settings,
+		about: en.navigation.about,
+		accessibility: en.navigation.accessibility,
+		privacy: en.navigation.privacy,
 	};
 
 	if (path === "home") {
@@ -130,6 +138,30 @@ registerRoute(
 		renderTemporaryView(en.navigation.settings);
 	},
 	en.navigation.settings,
+);
+
+registerRoute(
+	"about",
+	() => {
+		appView.replaceChildren(renderAbout());
+	},
+	en.navigation.about,
+);
+
+registerRoute(
+	"accessibility",
+	() => {
+		appView.replaceChildren(renderAccessibilityStatement());
+	},
+	en.navigation.accessibility,
+);
+
+registerRoute(
+	"privacy",
+	() => {
+		appView.replaceChildren(renderPrivacy());
+	},
+	en.navigation.privacy,
 );
 
 registerRoute("404", renderNotFound, en.pages.notFound.title);

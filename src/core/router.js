@@ -62,7 +62,9 @@ export function navigate(path) {
 }
 
 function updateNavigation(path) {
-	const links = document.querySelectorAll(".main-navigation a");
+	const links = document.querySelectorAll(
+		".main-navigation a, .footer-navigation a",
+	);
 
 	for (const link of links) {
 		if (link.getAttribute("href") === `#${path}`) {
@@ -97,7 +99,13 @@ export function startRouter(onRouteChange) {
 				onRouteChange?.(path); // Let the shared layout know which page is now being displayed.
 
 				if (moveFocus) {
-					document.getElementById("main-content")?.focus();
+					// Move focus to the new content without triggering automatic scrolling.
+					document.getElementById("main-content")?.focus({
+						preventScroll: true,
+					});
+
+					// Start each newly opened page from the top.
+					window.scrollTo(0, 0);
 				}
 			}
 
@@ -113,7 +121,13 @@ export function startRouter(onRouteChange) {
 
 		// Focus changes only after navigation, not on the first page load.
 		if (moveFocus) {
-			document.getElementById("main-content")?.focus();
+			// Move focus to the new content without triggering automatic scrolling.
+			document.getElementById("main-content")?.focus({
+				preventScroll: true,
+			});
+
+			// Start each newly opened page from the top.
+			window.scrollTo(0, 0);
 		}
 	}
 
