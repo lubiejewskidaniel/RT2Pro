@@ -10,6 +10,7 @@ import { about } from "./en/about.js";
 import { privacy } from "./en/privacy.js";
 import { privacyChoice } from "./en/privacy-choice.js";
 import { settings } from "./en/settings.js";
+import { home } from "./en/home.js";
 
 export const en = {
 	...common,
@@ -24,5 +25,6 @@ export const en = {
 		privacy,
 		privacyChoice,
 		settings,
+		home,
 	},
 };

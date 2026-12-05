@@ -15,6 +15,7 @@ import {
 } from "./core/storage.js";
 import { initialisePreferences } from "./core/preferences.js";
 import { renderSettings } from "./components/settings.js";
+import { renderHome } from "./components/home.js";
 
 // Apply saved accessibility preferences when the application starts.
 // Without storage consent, the default preferences are used.
@@ -111,16 +112,6 @@ function getBreadcrumbItems(path) {
 	return [home, { label: en.pages.notFound.title, path }];
 }
 
-function renderHome() {
-	const title = document.createElement("h1");
-	title.textContent = en.pages.home.title;
-
-	const description = document.createElement("p");
-	description.textContent = en.pages.home.description;
-
-	appView.replaceChildren(title, description);
-}
-
 // The 404 view explains the problem and provides a normal link back
 // to Home, which also works with keyboard navigation.
 function renderNotFound() {
@@ -137,8 +128,14 @@ function renderNotFound() {
 	appView.replaceChildren(title, description, homeLink);
 }
 
-// Shared pages remain registered in the main application setup.
-registerRoute("home", renderHome, en.navigation.home);
+// Home is now a separate component, keeping page content out of main.js.
+registerRoute(
+	"home",
+	() => {
+		appView.replaceChildren(renderHome());
+	},
+	en.navigation.home,
+);
 
 // Settings uses the shared preferences module so accessibility
 // options can be changed without requiring storage consent.
