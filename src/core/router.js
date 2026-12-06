@@ -5,10 +5,8 @@
 
 const routes = new Map();
 
-// This time I am preparing the router to recognise URLs that contain a lesson or quiz identifier.
-// Previously, I could only register fixed routes such as Home or Settings. This change will
-// allow different lessons and quizzes to use the same page structure without creating a separate route for every item.
-// First, I check if the address matches an existing route if not I try to match a route that contains a parameter.
+// I added parameterised routes so lessons and quizzes can share the
+// same page structure without registering each lesson separately.
 function findRoute(path) {
 	const exactRoute = routes.get(path);
 
@@ -62,7 +60,9 @@ export function navigate(path) {
 }
 
 function updateNavigation(path) {
-	const links = document.querySelectorAll(".main-navigation a");
+	const links = document.querySelectorAll(
+		".main-navigation a, .footer-navigation a",
+	);
 
 	for (const link of links) {
 		if (link.getAttribute("href") === `#${path}`) {
@@ -73,20 +73,34 @@ function updateNavigation(path) {
 	}
 }
 
-// Router now accepts a callback so other parts of the app can react when the user moves between pages.
-// I chose this way to keep breadcrumb updates separate from the routing logic itself.
-export function startRouter(onRouteChange) {
+// I kept the router independent of the privacy logic.
+// The application can check a requested route before it is rendered,
+// while the router remains responsible for navigation.
+export function startRouter(onRouteChange, beforeRoute) {
 	function renderCurrentRoute(moveFocus = false) {
-		const path = getCurrentRoute();
-		// I am now using the route matching function instead of looking up exact URLs only. This allows the router to recognise lesson and
-		// quiz addresses with different identifiers while keeping the existing Home, Lessons, etc. routes working as before.
+		const fullPath = getCurrentRoute();
+
+		// Separate the route from its query parameters so a URL such as
+		// privacy-choice?return=lesson%2Fonline-safety still matches
+		// the registered privacy-choice route.
+		const path = fullPath.split("?")[0];
+
+		// Check whether a redirect is needed before rendering a page.
+		// This avoids briefly displaying the requested page when
+		// a first-time visitor needs to make their storage choice.
+		const redirectPath = beforeRoute?.(fullPath);
+
+		if (redirectPath && redirectPath !== fullPath) {
+			window.location.replace(
+				`${window.location.pathname}${window.location.search}#${redirectPath}`,
+			);
+			return;
+		}
+
 		const route = findRoute(path);
 
-		// At this stage, I am adding basic handling for routes that do not exist.
-		// Previously, the router would simply stop and leave the previous page visible.
-		// I have changed this so the application can display a 404 page instead,
-		// update the page title and manage focus when navigating to an invalid URL.
-		// I am keeping the original URL so the user can see which route was requested.
+		// Display the 404 view for an unrecognised route rather than
+		// leaving the content from the previous page on screen.
 		if (!route) {
 			const notFoundRoute = routes.get("404");
 
@@ -94,26 +108,33 @@ export function startRouter(onRouteChange) {
 				notFoundRoute.renderView();
 				updateNavigation(path);
 				document.title = `${notFoundRoute.title} | 4Learn`;
-				onRouteChange?.(path); // Let the shared layout know which page is now being displayed.
+				onRouteChange?.(path);
 
 				if (moveFocus) {
-					document.getElementById("main-content")?.focus();
+					document.getElementById("main-content")?.focus({
+						preventScroll: true,
+					});
+
+					window.scrollTo(0, 0);
 				}
 			}
 
 			return;
 		}
 
-		// This allows the router to pass the lesson or quiz ID
-		// to the function responsible for displaying the correct view.
+		// Pass URL parameters to the appropriate lesson or quiz view.
 		route.renderView(route.params);
 		updateNavigation(path);
 		document.title = `${route.title} | 4Learn`;
-		onRouteChange?.(path); // also here I want to let shared layout know which page is being displayed.
+		onRouteChange?.(path);
 
-		// Focus changes only after navigation, not on the first page load.
+		// Focus is moved after navigation, but not on initial page load.
 		if (moveFocus) {
-			document.getElementById("main-content")?.focus();
+			document.getElementById("main-content")?.focus({
+				preventScroll: true,
+			});
+
+			window.scrollTo(0, 0);
 		}
 	}
 

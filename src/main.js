@@ -3,8 +3,26 @@ import { renderHeader } from "./components/header.js";
 import { registerRoute, startRouter } from "./core/router.js";
 import { renderBreadcrumbs } from "./components/breadcrumbs.js";
 import { registerFeatureRoutes } from "./core/register-feature-routes.js";
+import { renderFooter } from "./components/footer.js";
+import { renderAccessibilityStatement } from "./components/accessibility-statement.js";
+import { renderAbout } from "./components/about.js";
+import { renderPrivacy } from "./components/privacy.js";
+import { renderPrivacyChoice } from "./components/privacy-choice.js";
+import {
+	getStorageConsent,
+	setStorageConsent,
+	canSaveData,
+} from "./core/storage.js";
+import { initialisePreferences } from "./core/preferences.js";
+import { renderSettings } from "./components/settings.js";
+import { renderHome } from "./components/home.js";
+
+// Apply saved accessibility preferences when the application starts.
+// Without storage consent, the default preferences are used.
+initialisePreferences();
 
 renderHeader();
+renderFooter();
 
 const skipLink = document.getElementById("skip-link");
 
@@ -48,6 +66,12 @@ function getBreadcrumbItems(path) {
 		lessons: en.navigation.lessons,
 		progress: en.navigation.progress,
 		settings: en.navigation.settings,
+		about: en.navigation.about,
+		accessibility: en.navigation.accessibility,
+		privacy: en.navigation.privacy,
+
+		// The first-visit choice has its own route and page title.
+		"privacy-choice": en.pages.privacyChoice.title,
 	};
 
 	if (path === "home") {
@@ -88,23 +112,6 @@ function getBreadcrumbItems(path) {
 	return [home, { label: en.pages.notFound.title, path }];
 }
 
-function renderHome() {
-	const title = document.createElement("h1");
-	title.textContent = en.pages.home.title;
-
-	const description = document.createElement("p");
-	description.textContent = en.pages.home.description;
-
-	appView.replaceChildren(title, description);
-}
-
-function renderTemporaryView(titleText) {
-	const title = document.createElement("h1");
-	title.textContent = titleText;
-
-	appView.replaceChildren(title);
-}
-
 // The 404 view explains the problem and provides a normal link back
 // to Home, which also works with keyboard navigation.
 function renderNotFound() {
@@ -121,15 +128,140 @@ function renderNotFound() {
 	appView.replaceChildren(title, description, homeLink);
 }
 
-// Shared pages remain registered in the main application setup.
-registerRoute("home", renderHome, en.navigation.home);
+// Home is now a separate component, keeping page content out of main.js.
+registerRoute(
+	"home",
+	() => {
+		appView.replaceChildren(renderHome());
+	},
+	en.navigation.home,
+);
 
+// Settings uses the shared preferences module so accessibility
+// options can be changed without requiring storage consent.
 registerRoute(
 	"settings",
 	() => {
-		renderTemporaryView(en.navigation.settings);
+		appView.replaceChildren(renderSettings());
 	},
 	en.navigation.settings,
+);
+
+registerRoute(
+	"about",
+	() => {
+		appView.replaceChildren(renderAbout());
+	},
+	en.navigation.about,
+);
+
+registerRoute(
+	"accessibility",
+	() => {
+		appView.replaceChildren(renderAccessibilityStatement());
+	},
+	en.navigation.accessibility,
+);
+
+registerRoute(
+	"privacy",
+	() => {
+		appView.replaceChildren(renderPrivacy());
+	},
+	en.navigation.privacy,
+);
+
+/*
+  I keep the originally requested page in the URL rather than
+  browser storage. This allows users to refresh the privacy choice
+  page without losing the page they wanted to visit.
+
+  I only accept internal application routes to avoid redirecting
+  users to an external website.
+*/
+function getPrivacyReturnPath() {
+	const hash = window.location.hash.slice(1);
+	const [path, query = ""] = hash.split("?");
+
+	if (path !== "privacy-choice") {
+		return "home";
+	}
+
+	const requestedPath = new URLSearchParams(query).get("return");
+
+	if (
+		!requestedPath ||
+		requestedPath === "privacy-choice" ||
+		requestedPath.length > 200 ||
+		!/^[a-z0-9/-]+$/.test(requestedPath)
+	) {
+		return "home";
+	}
+
+	return requestedPath;
+}
+
+function continueAfterPrivacyChoice() {
+	window.location.hash = getPrivacyReturnPath();
+}
+
+/*
+  Privacy choice is handled here rather than inside its component,
+  so the component only needs to display the options and report the
+  user's decision. I want users to continue using 4Learn even when their browser
+  prevents local storage. If the decision cannot be saved, we explain
+  the limitation before allowing them to continue.
+  Choosing to allow storage does not guarantee that it is available,
+  so I check this separately before confirming that data can be saved.
+*/
+registerRoute(
+	"privacy-choice",
+	() => {
+		const page = renderPrivacyChoice((choice) => {
+			const choiceSaved = setStorageConsent(choice);
+
+			// A saved refusal does not require optional storage.
+			const canContinue =
+				choiceSaved && (choice === "declined" || canSaveData());
+
+			if (canContinue) {
+				continueAfterPrivacyChoice();
+				return;
+			}
+
+			// Show feedback when the choice or optional data cannot be saved.
+			const feedback = document.createElement("div");
+			feedback.className = "privacy-choice-feedback";
+
+			const message = document.createElement("p");
+			message.setAttribute("role", "status");
+			message.tabIndex = -1;
+
+			message.textContent = !choiceSaved
+				? en.pages.privacyChoice.storageUnavailable
+				: en.pages.privacyChoice.saveUnavailable;
+
+			const continueButton = document.createElement("button");
+			continueButton.type = "button";
+			continueButton.textContent = en.pages.privacyChoice.continue;
+
+			continueButton.addEventListener("click", () => {
+				continueAfterPrivacyChoice();
+			});
+
+			feedback.append(message, continueButton);
+
+			// Replace previous feedback if the user makes another choice.
+			page.querySelector(".privacy-choice-feedback")?.remove();
+			page.append(feedback);
+
+			// Make the explanation immediately available to keyboard users.
+			message.focus();
+		});
+
+		appView.replaceChildren(page);
+	},
+	en.pages.privacyChoice.title,
 );
 
 registerRoute("404", renderNotFound, en.pages.notFound.title);
@@ -139,7 +271,26 @@ registerRoute("404", renderNotFound, en.pages.notFound.title);
 // The shared pages and application startup can stay as they are.
 registerFeatureRoutes(appView);
 
-// Breadcrumbs follow route changes rather than being updated by each view.
-startRouter((path) => {
-	updateBreadcrumbs(getBreadcrumbItems(path));
-});
+/*
+  I check whether users have made a storage choice before the router
+  displays the requested page. When someone opens a direct link for
+  the first time, I include their requested route in the privacy
+  choice URL so they can return to it afterwards.
+
+  The application decides when a redirect is needed, while the router
+  remains responsible for navigation.
+*/
+startRouter(
+	(path) => {
+		updateBreadcrumbs(getBreadcrumbItems(path));
+	},
+	(fullPath) => {
+		const path = fullPath.split("?")[0];
+
+		if (getStorageConsent() === null && path !== "privacy-choice") {
+			return `privacy-choice?return=${encodeURIComponent(fullPath)}`;
+		}
+
+		return null;
+	},
+);
