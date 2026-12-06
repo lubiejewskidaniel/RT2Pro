@@ -1,5 +1,7 @@
 import { en } from "../i18n/en.js";
 import { registerRoute } from "./router.js";
+import { renderLessons } from "../features/lessons/lessons.js";
+import { renderLesson } from "../features/lessons/lesson-view.js";
 
 // Originally, I created this file as a place to register feature routes without putting everything directly into main.js. As the project grew,
 // I moved the temporary lesson, quiz and progress routes here to keep the shared application setup a bit cleaner.
@@ -14,10 +16,9 @@ export function registerFeatureRoutes(appView) {
 	}
 
 	registerRoute(
-		"lessons",
-		() => renderTemporaryView(en.navigation.lessons),
-		en.navigation.lessons,
-	);
+		"lessons", 
+		() => renderLessons(appView), 
+		en.navigation.lessons);
 
 	registerRoute(
 		"progress",
@@ -27,8 +28,8 @@ export function registerFeatureRoutes(appView) {
 
 	registerRoute(
 		"lesson/:slug",
-		(params) => renderTemporaryView(`Lesson: ${params.slug}`),
-		en.navigation.lessons,
+		(params) => renderLesson(appView, params),
+		en.navigation.lessons
 	);
 
 	registerRoute(
