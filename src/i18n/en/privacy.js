@@ -15,28 +15,27 @@ export const privacy = {
 
 	storage: {
 		heading: "Local storage",
-		text: "4Learn does not currently save learning progress or accessibility preferences in your browser. We plan to introduce optional local storage for these features as development continues. Before enabling this functionality, we aim to explain what will be stored and give learners control over their choices.",
+		text: "4Learn uses optional browser storage to remember accessibility and display preferences, such as text size, text spacing, high contrast and Simple View. These preferences are stored locally in your browser when you allow storage. They are not required to use the application.",
 	},
 
 	choice: {
 		heading: "Your choice",
-		text: "Optional browser storage is not yet enabled in this version of 4Learn. We plan to introduce a choice about saving learning progress and preferences. Until these controls have been implemented and tested, the application will not offer this functionality.",
+		text: "When you first open 4Learn, you can allow optional storage or continue without saving your preferences. Both options provide access to the lessons and quizzes. We remember your storage choice in the browser where possible, including when you decline optional storage, so you do not need to answer again each time. You can change your decision later in Settings.",
 	},
 
 	data: {
 		heading: "What information may be stored?",
-		introduction:
-			"4Learn does not currently save learning progress or accessibility preferences. Future versions may offer optional browser storage for:",
+		introduction: "The current application uses browser storage for:",
 		items: [
-			"Learning progress and quiz results.",
-			"Accessibility and display preferences.",
 			"Your choice about optional browser storage.",
+			"Accessibility and display preferences, but only when optional storage is allowed.",
+			"Learning progress and quiz results are planned for integration. Their storage and removal will be reviewed when the progress module is connected.",
 		],
 	},
 
 	limitations: {
 		heading: "What you should know",
-		text: "Information stored in your browser may be lost if you clear your browser data or use another device. This page describes storage planned for 4Learn; the final behaviour will be reviewed and updated as the application is completed.",
+		text: "Saved information is specific to the browser and device you use. It may be lost if you clear your browser data or use another device. If browser storage is unavailable, you can still use 4Learn and adjust accessibility settings during your visit, but your choices may not be remembered after reloading. Settings currently allows you to delete saved accessibility preferences. Removing learning progress will be supported only after that functionality has been integrated.",
 	},
 
 	project: {

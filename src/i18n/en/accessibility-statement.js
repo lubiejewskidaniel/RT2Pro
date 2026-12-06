@@ -13,22 +13,26 @@ export const accessibilityStatement = {
 		introduction:
 			"The current version includes several features intended to make navigation and reading easier:",
 		items: [
-			"Navigation that works with a keyboard, with a visible indicator showing which link is selected.",
+			"Navigation designed to work with a keyboard, with visible focus indicators.",
 			"A skip link that allows keyboard users to move directly to the main content.",
 			"Breadcrumbs that show where you are in the application.",
-			"Layouts that adapt to smaller screens and increased browser zoom.",
-			"Text and background colours checked against WCAG contrast requirements.",
+			"Responsive layouts designed to adapt to smaller screens and increased browser zoom.",
+			"Text and background colours selected with WCAG contrast requirements in mind.",
+			"Settings for adjusting text size and text spacing.",
+			"A high contrast option to improve text and interface visibility.",
+			"Simple View, which reduces visual complexity and unnecessary movement.",
+			"Accessibility preferences that can be used without agreeing to optional browser storage.",
 		],
 	},
 
 	standards: {
 		heading: "Accessibility standards and testing",
-		text: "We are working towards WCAG 2.2 Level AA. So far, we have carried out manual checks covering keyboard navigation, visible focus, text spacing, responsive layouts and link sizes. These checks help us identify problems, but they do not mean the whole application has been fully tested or meets every WCAG requirement.",
+		text: "We are working towards WCAG 2.2 Level AA. Initial testing has included Lighthouse accessibility checks, keyboard navigation, visible focus, text spacing, responsive layouts, browser zoom and basic checks using Windows Narrator. These tests have helped us identify and fix issues, including a problem with page scrolling after navigation. However, the results do not mean the whole application has been fully tested or meets every WCAG requirement.",
 	},
 
 	limitations: {
 		heading: "What still needs work",
-		text: "4Learn is still being developed, so some pages and features are not yet complete. We also plan to introduce additional accessibility settings, including options to adjust text size and contrast. Once the learning features are integrated, we will need to test the application more thoroughly, including how it works with assistive technologies.",
+		text: "4Learn is still being developed, and some learning features are not yet fully integrated. Although accessibility settings are available, we still need to test how consistently they work across the complete application. Further checks are also needed with assistive technologies, different screen sizes and user preferences. Any issues identified during testing will be reviewed and addressed where possible.",
 	},
 
 	improvements: {

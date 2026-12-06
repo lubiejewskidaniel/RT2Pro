@@ -26,12 +26,12 @@ export const about = {
 
 	approach: {
 		heading: "How 4Learn works",
-		text: "The application is designed around short lessons followed by quizzes to help learners check their understanding. It also aims to provide a clear layout, straightforward navigation and accessibility options that support different user needs.",
+		text: "4Learn is designed around short lessons followed by quizzes to help learners check their understanding. The application provides straightforward navigation and accessibility settings, including adjustable text size, text spacing, high contrast and Simple View.",
 	},
 
 	responsibility: {
 		heading: "Learning with privacy in mind",
-		text: "4Learn is being designed to minimise the personal information it needs. The project does not require learners to create an account. Any optional storage of learning progress or preferences should be explained clearly and remain under the learner's control.",
+		text: "4Learn does not require learners to create an account or provide personal details. Users can choose whether to allow optional browser storage and can change their decision later in Settings. Accessibility preferences can be used without agreeing to save them, while learning progress storage is still being integrated.",
 	},
 
 	project: {
