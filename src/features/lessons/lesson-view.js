@@ -71,7 +71,7 @@ export function renderLesson(appView, params) {
 			</div>
 
 			<a href="#quiz/${lesson.slug}" class="lesson-quiz-link">
-				Start lesson quiz
+  				Start lesson quiz
 			</a>
 				</article>
 	`;

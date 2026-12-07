@@ -11,12 +11,15 @@ export function renderLessons(appView) {
 			</p>
 
 			<div class="lesson-search">
-				<label for="lesson-search">Search lessons</label>
-				<input
-					type="search"
-					id="lesson-search"
-					placeholder="Search by lesson or topic"
-				>
+  				<label for="lesson-search">Search lessons</label>
+  				<input
+    				type="search"
+    				id="lesson-search"
+    				placeholder="Search by lesson or topic"
+  				>
+  				<button type="button" id="lesson-search-button">
+    				Search
+  				</button>
 			</div>
 
 			<nav class="lesson-filters" aria-label="Lesson topics">
@@ -66,8 +69,8 @@ export function renderLessons(appView) {
 				`).join("")}
 			</div>
 
-			<p class="lesson-count">
-				Showing all four sample lessons.
+			<p class="lesson-count" id="lesson-count" aria-live="polite">
+  				Showing ${lessons.length} of ${lessons.length} lessons.
 			</p>
 
 		</section>
@@ -76,23 +79,62 @@ export function renderLessons(appView) {
   const filterButtons = appView.querySelectorAll(".lesson-filter");
   const lessonCards = appView.querySelectorAll(".lesson-card");
 
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const selectedTopic = button.dataset.topic;
+  const searchInput = appView.querySelector("#lesson-search");
+  const searchButton = appView.querySelector("#lesson-search-button");
+  const lessonCount = appView.querySelector("#lesson-count");
 
-      filterButtons.forEach((filter) => {
-        filter.classList.remove("active");
-      });
+const performSearch = () => {
+  const searchTerm = searchInput.value.trim().toLowerCase();
 
-      button.classList.add("active");
+  const activeFilter = appView.querySelector(".lesson-filter.active");
+  const selectedTopic = activeFilter?.dataset.topic || "all";
 
-      lessonCards.forEach((card) => {
-        const matches =
-          selectedTopic === "all" ||
-          card.dataset.topic === selectedTopic;
+  let visibleCount = 0;
 
-        card.style.display = matches ? "" : "none";
-      });
-    });
+  lessonCards.forEach((card) => {
+  const topicText = card.dataset.topic?.replace(/-/g, " ") ?? "";
+  const cardText = `${card.textContent} ${topicText}`.toLowerCase();
+
+const matchesSearch =
+  searchTerm === "" ||
+  cardText.includes(searchTerm);
+
+    const matchesTopic =
+      selectedTopic === "all" ||
+      card.dataset.topic === selectedTopic;
+
+    const matches = matchesSearch && matchesTopic;
+
+    card.style.display = matches ? "" : "none";
+
+    if (matches) {
+      visibleCount++;
+    }
   });
+
+  lessonCount.textContent =
+    `Showing ${visibleCount} of ${lessons.length} lessons.`;
+};
+
+searchButton.addEventListener("click", performSearch);
+
+searchInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    performSearch();
+  }
+});
+
+searchInput.addEventListener("input", performSearch);
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach((filter) => {
+      filter.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    performSearch();
+  });
+});
 }
