@@ -355,6 +355,14 @@ This provides evidence of the team's collaborative decision-making process.
 
 The detailed report can refer to relevant team discussions where appropriate.
 
+### 17.1 User-Facing Text and Quiz Data
+
+The team agreed to centralise all user-facing interface text in src/i18n/en.js. The MVP will remain English-only, but centralising the text provides a clear structure for future localisation and multilingual support.
+
+The team also agreed that the predefined quiz questions and answers will be stored in a JavaScript ES Module, such as src/features/quiz/quiz-data.js, rather than using separate JSON files or a database. This keeps the quiz content close to the quiz functionality and is appropriate for the lightweight MVP architecture.
+
+These decisions were made to keep the implementation manageable while making future changes and extensions easier.
+
 ## 18. Project Limitations
 
 Known limitations and constraints should be documented throughout development.
