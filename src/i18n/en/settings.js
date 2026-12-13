@@ -26,7 +26,7 @@ export const settings = {
 	privacy: {
 		title: "Privacy & Storage",
 		description:
-			"Choose whether 4Learn can save your progress and preferences in this browser.",
+			"Choose whether 4Learn can save your learning progress and accessibility preferences between visits. If you withdraw consent, 4Learn will attempt to remove previously saved preferences and progress.",
 		currentChoice: "Current storage choice",
 		allowed: "Optional storage allowed",
 		declined: "Optional storage declined",
@@ -34,18 +34,20 @@ export const settings = {
 		allow: "Allow optional storage",
 		decline: "Continue without saving",
 		storageUnavailable:
-			"Your browser could not save this choice. It will only apply while this page stays open.",
+			"Your browser could not save this choice. It will only apply during your current visit.",
 	},
 
 	data: {
 		title: "Your Data",
 		description:
-			"Remove accessibility preferences saved by 4Learn in this browser.",
-		clear: "Delete saved preferences",
-		confirm: "Delete your saved 4Learn accessibility preferences?",
-		cleared: "Saved accessibility preferences have been deleted.",
+			"Delete saved accessibility preferences and learning progress, including quiz results from your current visit. Your current display settings and storage choice will remain unchanged.",
+		clear: "Delete preferences and progress",
+		confirm:
+			"Delete your saved accessibility preferences and all learning progress, including quiz results from this visit? This cannot be undone.",
+		cleared:
+			"Saved accessibility preferences and all learning progress have been deleted.",
 		clearUnavailable:
-			"The saved preferences could not be removed. Check your browser's storage settings.",
+			"Some saved data could not be removed. Check your browser's storage settings.",
 	},
 
 	reset: "Reset accessibility settings",
