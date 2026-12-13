@@ -2,6 +2,8 @@ import { en } from "../i18n/en.js";
 import { registerRoute } from "./router.js";
 import { renderLessons } from "../features/lessons/lessons.js";
 import { renderLesson } from "../features/lessons/lesson-view.js";
+import { renderQuizView } from "../features/quiz/quiz-view.js";
+import { renderProgress } from "../features/progress/progress-view.js";
 
 // Originally, I created this file as a place to register feature routes without putting everything directly into main.js. As the project grew,
 // I moved the temporary lesson, quiz and progress routes here to keep the shared application setup a bit cleaner.
@@ -22,7 +24,9 @@ export function registerFeatureRoutes(appView) {
 
 	registerRoute(
 		"progress",
-		() => renderTemporaryView(en.navigation.progress),
+		// FJA: Progress is a completed feature route, so this should render the
+		// dedicated progress view instead of the temporary placeholder title.
+		() => renderProgress(appView),
 		en.navigation.progress,
 	);
 
@@ -34,7 +38,9 @@ export function registerFeatureRoutes(appView) {
 
 	registerRoute(
 		"quiz/:slug",
-		(params) => renderTemporaryView(`Quiz: ${params.slug}`),
+		// FJA: Lesson pages link to #quiz/:slug, so this route must render the
+		// real quiz view for that slug rather than showing a temporary placeholder.
+		(params) => renderQuizView(appView, params),
 		en.navigation.lessons,
 	);
 }

@@ -8,8 +8,11 @@ import {
 	getStorageConsent,
 	changeStorageConsent,
 	removeSavedPreferences,
+	removeSavedProgressData,
 	savePreferences,
 } from "../core/storage.js";
+// FJA: Import visit-only progress reset for explicit data deletion action.
+import { clearVisitProgress } from "../features/progress/progress-storage.js";
 
 /*
   I keep the Settings interface separate from the preferences logic.
@@ -257,7 +260,11 @@ export function renderSettings() {
 			return;
 		}
 
-		const removed = removeSavedPreferences();
+		// FJA: Delete saved preferences, saved progress, and visit-only progress together.
+		const preferencesRemoved = removeSavedPreferences();
+		const progressRemoved = removeSavedProgressData();
+		clearVisitProgress();
+		const removed = preferencesRemoved && progressRemoved;
 
 		dataStatus.textContent = removed
 			? content.data.cleared

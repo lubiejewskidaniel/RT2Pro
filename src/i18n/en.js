@@ -11,12 +11,18 @@ import { privacy } from "./en/privacy.js";
 import { privacyChoice } from "./en/privacy-choice.js";
 import { settings } from "./en/settings.js";
 import { home } from "./en/home.js";
+// FJA: Import quiz and progress localisation modules.
+import { quiz } from "./en/quiz.js";
+import { progress } from "./en/progress.js";
 
 export const en = {
 	...common,
 	...navigationText,
 	...pagesText,
 	...footerText,
+	// FJA: Expose quiz and progress localisation through en.quiz and en.progress.
+	quiz,
+	progress,
 
 	pages: {
 		...pagesText.pages,

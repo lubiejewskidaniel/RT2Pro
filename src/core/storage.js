@@ -72,6 +72,8 @@ export function canSaveData() {
 */
 
 const PREFERENCES_KEY = "4learn-preferences";
+// FJA: Added dedicated storage key for persisted progress data.
+const PROGRESS_KEY = "4learn-progress";
 
 // Read previously saved preferences only when storage is allowed.
 export function loadSavedPreferences() {
@@ -117,6 +119,50 @@ export function removeSavedPreferences() {
 }
 
 /*
+  FJA: Progress data uses the same guarded storage pattern as preferences.
+  The feature module remains responsible for validating progress values.
+*/
+export function loadSavedProgressData() {
+	if (!canSaveData()) {
+		return null;
+	}
+
+	try {
+		const saved = localStorage.getItem(PROGRESS_KEY);
+		return saved ? JSON.parse(saved) : null;
+	} catch {
+		return null;
+	}
+}
+
+// FJA: Save progress data only when optional storage is allowed and available.
+export function saveProgressData(progressObject) {
+	if (!canSaveData()) {
+		return false;
+	}
+
+	try {
+		localStorage.setItem(PROGRESS_KEY, JSON.stringify(progressObject));
+		return true;
+	} catch {
+		return false;
+	}
+}
+
+/*
+  FJA: Remove only saved progress data for this application key and confirm
+  the key is no longer present before reporting success.
+*/
+export function removeSavedProgressData() {
+	try {
+		localStorage.removeItem(PROGRESS_KEY);
+		return localStorage.getItem(PROGRESS_KEY) === null;
+	} catch {
+		return false;
+	}
+}
+
+/*
   I would like users to be able to change their storage choice in Settings.
   If they withdraw consent, I also try to remove preferences saved earlier. I keep the results separate because saving the new choice
   and deleting existing data can fail independently. Application must not claim that data was deleted unless
@@ -130,11 +176,14 @@ export function changeStorageConsent(choice) {
 	const choiceSaved = setStorageConsent(choice);
 
 	if (choice === "declined") {
+		// FJA: When consent is withdrawn, remove both saved preferences and progress.
 		const preferencesRemoved = removeSavedPreferences();
+		const progressRemoved = removeSavedProgressData();
 
 		return {
 			choiceSaved,
 			preferencesRemoved,
+			progressRemoved,
 		};
 	}
 
