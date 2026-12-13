@@ -5,12 +5,12 @@ export const about = {
 
 	introduction: {
 		heading: "What is 4Learn?",
-		text: "4Learn is an educational web application developed as part of a university group project. It aims to help people build confidence in using digital technology through short, accessible lessons and quizzes.",
+		text: "4Learn is an educational web application designed to help adults build confidence in using digital technology. It offers short lessons, interactive quizzes and progress tracking for people with basic to intermediate digital skills.",
 	},
 
 	purpose: {
 		heading: "Our aim",
-		text: "Our aim is to make learning about everyday digital topics easier to understand. We want people with different levels of digital experience to be able to explore the content at their own pace.",
+		text: "Our aim is to make everyday digital knowledge easier to understand and apply. We want learners with different levels of experience and accessibility needs to develop their skills at their own pace.",
 	},
 
 	topics: {
@@ -26,16 +26,16 @@ export const about = {
 
 	approach: {
 		heading: "How 4Learn works",
-		text: "4Learn is designed around short lessons followed by quizzes to help learners check their understanding. The application provides straightforward navigation and accessibility settings, including adjustable text size, text spacing, high contrast and Simple View.",
+		text: "Explore four short lessons and complete interactive quizzes to check your understanding. You can review your quiz results and track completed lessons in My Progress. You can also adjust text size, text spacing, high contrast and Simple View in Settings.",
 	},
 
 	responsibility: {
 		heading: "Learning with privacy in mind",
-		text: "4Learn does not require learners to create an account or provide personal details. Users can choose whether to allow optional browser storage and can change their decision later in Settings. Accessibility preferences can be used without agreeing to save them, while learning progress storage is still being integrated.",
+		text: "You do not need an account or personal details to use 4Learn. Accessibility settings and learning progress are available without optional browser storage. If you allow storage, 4Learn can remember your preferences and quiz results between visits. You can change your storage choice later in Settings.",
 	},
 
 	project: {
 		heading: "About the project",
-		text: "4Learn is a student project developed for the Responsible Technology 2 module at the University of Hertfordshire. It provides an opportunity to apply principles of accessibility, usability, privacy and responsible software development in a practical web application.",
+		text: "4Learn is a collaborative student project developed for the Responsible Technology 2 module of the MSc Software Engineering programme at the University of Hertfordshire. The project explores how accessibility, usability, privacy and responsible software development can be applied to an educational web application.",
 	},
 };
