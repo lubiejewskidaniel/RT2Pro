@@ -1,625 +1,443 @@
-# RT2Pro – 4Learn
+# 4Learn – Accessible Digital Learning
 
-Collaborative MSc project for Responsible Technology 2 at the University of Hertfordshire, focusing on accessible and responsible web development.
+A collaborative MSc Software Engineering project developed for the Responsible Technology 2 (7WCM2028) module at the University of Hertfordshire.
+
+## Live Application
+
+**[Launch 4Learn](https://lubiejewskidaniel.github.io/RT2Pro/)**
+
+The application is hosted on GitHub Pages and can be accessed directly through a web browser. No installation or registration is required.
 
 ## Project Overview
 
-**4Learn** is a small, accessible educational web application designed to help adults develop confidence with everyday digital skills.
+4Learn is an educational web application designed to help adults build confidence in using everyday digital technology.
 
-The platform is designed around short, practical lessons covering topics such as:
+The application combines short lessons, interactive quizzes and learning progress tracking with accessibility and privacy controls. Our aim was to create a simple learning experience that considers different levels of digital confidence and accessibility needs.
+
+The project covers four topics:
 
 - Online Safety
 - Privacy
 - Phishing
 - Artificial Intelligence (AI)
-
-Users will be able to read lessons, complete interactive quizzes, view their results and track their progress.
-
-The project focuses on creating a simple, accessible and responsible learning experience without requiring users to create an account or provide personal information.
 
 ## Target Users
 
-4Learn is designed for adults with basic to intermediate digital skills who use computers or smartphones but may lack confidence in areas such as online safety, privacy, phishing and AI.
+4Learn is intended for adults with basic to intermediate digital skills who want to improve their understanding of everyday digital technology.
 
-The platform is intended to support users with different accessibility and learning needs through short, self-paced lessons and interactive quizzes.
+Users can learn at their own pace, check their understanding through quizzes and adjust the interface according to their reading and display preferences.
 
-The MVP does not require users to create an account or provide personal information.
+## Implemented Features
 
-## MVP Scope
-
-The 4Learn MVP will provide a simple, accessible learning experience covering four digital-skills topics:
-
-- Online Safety
-- Privacy
-- Phishing
-- Artificial Intelligence (AI)
-
-Each lesson will include:
-
-- A short educational lesson
-- Five interactive quiz questions
-- Immediate feedback and quiz results
-
-Users will be able to:
-
-- Browse and read lessons
-- Complete quizzes
-- View their results
-- Track their learning progress
-- Adjust selected accessibility and personalisation preferences
-
-The MVP will be English-only and will not require user registration or collection of personal information.
+- Lesson library covering four digital-skills topics.
+- Individual lesson pages with structured educational content.
+- Four interactive quizzes containing 20 questions in total.
+- Immediate answer feedback and quiz results.
+- Learning progress tracking.
+- Adjustable text size and text spacing.
+- High contrast mode and Simple View.
+- Keyboard navigation and focus management.
+- Optional browser storage with user-controlled consent.
+- Controls for removing saved preferences and learning progress.
+- Dedicated About, Accessibility Statement and Privacy & Storage pages.
 
 ## Main User Journey
 
-The main user journey was designed and documented through wireframes created during the project's design process.
+```text
+Privacy & Storage Choice
+          |
+         Home
+          |
+    Lesson Library
+          |
+     Lesson Reader
+          |
+         Quiz
+          |
+     Quiz Results
+          |
+      My Progress
+```
 
-**Home → Lesson Library → Lesson View → Quiz → Results → Progress**
+Settings and informational pages remain accessible through the shared navigation and footer.
 
-The wireframes were used to explore the structure, navigation and user experience before development.
+## Technology Stack
 
-They provide a visual representation of the planned user journey and interface.
+| Technology         | Purpose                                       |
+| ------------------ | --------------------------------------------- |
+| HTML5              | Semantic structure and content                |
+| CSS3               | Styling, responsive layouts and accessibility |
+| Vanilla JavaScript | Application logic and interaction             |
+| ES Modules         | Modular application structure                 |
+| localStorage       | Optional browser storage                      |
+| Figma              | Wireframes and interface design               |
+| GitHub             | Version control and collaboration             |
+| GitHub Pages       | Application hosting                           |
 
-The shared application structure is already being developed, so the final implementation may require some adjustments to the original wireframes.
+We chose a lightweight front-end architecture without frameworks, a backend or a database. This kept the project manageable within the assignment scope and allowed the application to be deployed using static hosting.
 
-## Technology
+## Application Architecture
 
-4Learn is developed using:
+The application is organised around a Shared Application Foundation and three learning feature modules: Lessons, Quiz and Progress.
 
-- **HTML5** – page structure and content
-- **CSS3** – styling, responsive design and accessibility
-- **Vanilla JavaScript (ES Modules)** – interactive functionality and application logic
-- **localStorage** – planned client-side storage for learning progress, quiz results and selected preferences
-- **GitHub** – version control and collaborative development
-- **Figma** – wireframes and interface design
+The shared foundation provides common navigation, styling, routing, accessibility preferences and storage services. This allowed team members to develop their assigned features separately while working within the same application structure.
 
-The project intentionally avoids unnecessary frameworks and complex backend infrastructure for the MVP.
+Hash-based routing supports navigation and direct links without requiring server-side routing configuration.
 
-There is no React, Next.js, backend or database in the current project.
-
-## Accessibility
-
-Accessibility is a core consideration throughout the development of 4Learn.
-
-The interface is designed to support users with different accessibility and learning needs and to follow WCAG 2.2 AA principles where applicable.
-
-Key considerations include:
-
-- Clear and consistent navigation and page structure
-- Readable typography and appropriate text sizing
-- Sufficient colour contrast
-- Visible keyboard focus states
-- Responsive design for different screen sizes
-- Avoiding colour as the only way to communicate important information
-- Support for text resizing and browser zoom
-- Accessibility and personalisation options such as text size, high contrast and simplified view, where implemented
-
-Accessibility settings are intended to enhance the experience rather than being required to make the default interface usable.
-
-The shared foundation already includes semantic page structure, a skip link, keyboard focus handling and accessible breadcrumb navigation.
-
-Further accessibility features will be added and tested during module development.
-
-## Responsible Technology and Privacy
-
-4Learn follows responsible technology principles by prioritising user control, transparency and minimal data collection.
-
-- No user account or registration is required for the MVP.
-- The application does not require users to provide personal information.
-- Learning progress, quiz results and selected preferences are intended to be stored locally on the user's device.
-- Users should have control over their stored data and preferences.
-- The application should explain when information is stored locally and avoid unnecessary data collection.
-
-**Important for development:** Browser storage must follow the agreed privacy approach. Do not automatically save learning progress or preferences before the appropriate user choice has been implemented.
-
-## Project Modules
-
-The 4Learn MVP is divided into three main functional modules.
-
-### Lessons
-
-Provides the lesson library and individual lesson content covering the four digital-skills topics.
-
-### Quizzes
-
-Provides interactive quizzes linked to each lesson, including question answering, feedback and quiz results.
-
-### Progress & Personalisation
-
-Provides learning progress tracking and selected accessibility and personalisation features, including preferences such as text size, high contrast and simplified view where implemented.
-
-Each module is designed to be developed as an identifiable area of contribution while sharing the common application foundation.
-
-## Design Approach
-
-4Learn follows a simple, accessible and user-focused design approach.
-
-The design focuses on:
-
-- **Simplicity** – keeping navigation and interactions straightforward
-- **Consistency** – using a shared visual style, layout and reusable interface patterns
-- **Accessibility** – considering accessibility throughout the design and development process
-- **User Control** – allowing users to learn at their own pace and control relevant preferences
-- **Clear Feedback** – providing understandable feedback when users complete actions such as quizzes
-- **Responsive Design** – supporting both desktop and mobile screen sizes
-- **Responsible Technology** – minimising unnecessary data collection and giving users clear information and control
-
-## Team
-
-The RT2Pro project team consists of:
-
-- Franz-Josef Ayestaran
-- Daniel Lubiejewski
-- Temitope Olowosale
-
-Individual module ownership, development contributions and GitHub activity will be documented as the project progresses.
-
-The shared application foundation has been developed by Daniel, who will continue maintaining and improving it while the other modules are being built.
-
----
-
-## Shared Foundation – Current Development Status
-
-The shared foundation is now ready for the team to begin developing individual features.
-
-It currently provides:
-
-- The main HTML application structure
-- Shared header and primary navigation
-- Responsive layout and common CSS styling
-- Design tokens for consistent colours and typography
-- Hash-based routing
-- Parameterised lesson and quiz routes
-- Breadcrumb navigation
-- Basic handling of unknown routes (404)
-- Skip link and keyboard focus management
-- Centralised English interface text
-- A separate file for registering feature routes
-
-The foundation has undergone initial functional, responsive and accessibility checks, including manual router tests RT-01 to RT-14.
-
-**This does not mean the entire application is finished.**
-
-The lesson, quiz and progress pages currently use temporary placeholder views.
-
-Daniel will continue making improvements to the foundation alongside the team's module development.
-
-There is no need for other team members to wait until every small foundation improvement is completed before starting their own work.
-
----
+Interface text is kept in separate English language modules to improve maintainability and support possible future localisation.
 
 ## Project Structure
 
-The project uses a modular JavaScript structure to keep functionality organised and maintainable.
-
-The shared foundation has been set up so the different parts of the application can be developed separately and connected later.
-
 ```text
 RT2Pro/
-│
-├── index.html
-├── README.md
-│
-├── src/
-│   ├── main.js
-│   │
-│   ├── components/
-│   │   ├── header.js
-│   │   └── breadcrumbs.js
-│   │
-│   ├── core/
-│   │   ├── router.js
-│   │   └── register-feature-routes.js
-│   │
-│   ├── features/
-│   │   ├── lessons/
-│   │   ├── quiz/
-│   │   └── progress/
-│   │
-│   ├── i18n/
-│   │   └── en.js
-│   │
-│   └── styles/
-│       ├── tokens.css
-│       ├── base.css
-│       └── layout.css
-│
-└── docs/
-    └── Tests/
+|
+|-- index.html
+|-- README.md
+|
+|-- src/
+|   |-- main.js
+|   |
+|   |-- assets/
+|   |   `-- images/
+|   |       `-- home-hero.webp
+|   |
+|   |-- components/
+|   |   |-- about.js
+|   |   |-- accessibility-statement.js
+|   |   |-- breadcrumbs.js
+|   |   |-- footer.js
+|   |   |-- header.js
+|   |   |-- home.js
+|   |   |-- privacy-choice.js
+|   |   |-- privacy.js
+|   |   `-- settings.js
+|   |
+|   |-- core/
+|   |   |-- preferences.js
+|   |   |-- register-feature-routes.js
+|   |   |-- router.js
+|   |   `-- storage.js
+|   |
+|   |-- features/
+|   |   |-- lessons/
+|   |   |   |-- lesson-view.js
+|   |   |   |-- lessons-data.js
+|   |   |   `-- lessons.js
+|   |   |
+|   |   |-- progress/
+|   |   |   |-- progress-storage.js
+|   |   |   `-- progress-view.js
+|   |   |
+|   |   `-- quiz/
+|   |       |-- quiz-data.js
+|   |       |-- quiz-view.js
+|   |       `-- results-view.js
+|   |
+|   |-- i18n/
+|   |   |-- en.js
+|   |   `-- en/
+|   |       |-- about.js
+|   |       |-- accessibility-statement.js
+|   |       |-- common.js
+|   |       |-- footer.js
+|   |       |-- home.js
+|   |       |-- navigation.js
+|   |       |-- pages.js
+|   |       |-- privacy-choice.js
+|   |       |-- privacy.js
+|   |       |-- progress.js
+|   |       |-- quiz.js
+|   |       `-- settings.js
+|   |
+|   `-- styles/
+|       |-- base.css
+|       |-- home.css
+|       |-- layout.css
+|       |-- privacy-choice.css
+|       |-- settings.css
+|       `-- tokens.css
+|
+|-- docs/
+|   `-- Tests/
+|       `-- screenshots/
+|
+`-- tests/
 ```
 
-### What the main files do
+The structure shows the application source files and main supporting directories. Individual documentation files, test screenshots and `.gitkeep` files have been omitted for readability.
 
-| File or folder                        | Purpose                                                   |
-| ------------------------------------- | --------------------------------------------------------- |
-| `index.html`                          | Main HTML structure of the application                    |
-| `src/main.js`                         | Starts the application and connects its shared components |
-| `src/components/`                     | Reusable shared interface components                      |
-| `src/core/router.js`                  | Handles navigation, URL matching and page changes         |
-| `src/core/register-feature-routes.js` | Connects feature modules to the router                    |
-| `src/features/lessons/`               | Lesson library and lesson content                         |
-| `src/features/quiz/`                  | Questions, quizzes, feedback and results                  |
-| `src/features/progress/`              | Learning progress and related features                    |
-| `src/i18n/en.js`                      | Central location for English interface text               |
-| `src/styles/`                         | Shared colours, layout and styling                        |
-| `docs/Tests/`                         | Test notes, results and screenshots                       |
+### Main Files and Directories
 
-The folders under `src/features/` have been prepared for the team's individual modules.
+| File or directory                     | Purpose                                          |
+| ------------------------------------- | ------------------------------------------------ |
+| `index.html`                          | Main application structure                       |
+| `src/main.js`                         | Application initialisation                       |
+| `src/components/`                     | Shared interface and informational pages         |
+| `src/core/router.js`                  | Routing, navigation and focus management         |
+| `src/core/register-feature-routes.js` | Registration of learning feature routes          |
+| `src/core/preferences.js`             | Accessibility preference management              |
+| `src/core/storage.js`                 | Storage consent and browser storage management   |
+| `src/features/lessons/`               | Lesson library and educational content           |
+| `src/features/quiz/`                  | Quiz questions, interaction, scoring and results |
+| `src/features/progress/`              | Learning progress and progress storage           |
+| `src/i18n/`                           | Centralised English interface text               |
+| `src/styles/`                         | Shared and page-specific styling                 |
+| `docs/`                               | Project documentation                            |
+| `docs/Tests/`                         | Development test records and supporting evidence |
 
-They are currently empty apart from placeholder files.
+## Accessibility
 
----
+Accessibility was considered throughout the development of 4Learn. The application was developed with reference to the Web Content Accessibility Guidelines (WCAG) 2.2 Level AA.
 
-## Running the Project Locally
+Key accessibility considerations include:
 
-The application uses vanilla JavaScript ES Modules, so it should be opened through a local development server rather than directly from the file system.
+- Semantic HTML and meaningful headings.
+- Clear and consistent navigation.
+- Visible keyboard focus indicators.
+- Skip link and breadcrumb navigation.
+- Responsive layouts.
+- Readable typography and colour contrast.
+- Adjustable text size and text spacing.
+- High contrast and Simple View.
+- Labelled native form controls.
+- Text-based quiz feedback.
+
+Accessibility preferences can be used without agreeing to optional browser storage.
+
+Both manual testing and automated accessibility tools were used during development. However, passing individual accessibility tests does not demonstrate full WCAG conformance.
+
+Full WCAG 2.2 Level AA conformance has not been established.
+
+## Responsible Technology and Privacy
+
+Our approach to responsible technology focused on user control, transparency and avoiding unnecessary data collection.
+
+4Learn does not require users to create an account or provide their name or email address.
+
+Browser storage is used to remember:
+
+- The user's storage choice.
+- Accessibility and display preferences, when optional storage is allowed.
+- Quiz scores and learning progress, when optional storage is allowed.
+
+Users who decline optional storage can still access lessons, complete quizzes, view their progress during the current visit and adjust accessibility preferences.
+
+Users can change their storage choice through Settings. When consent is withdrawn, the application attempts to remove previously saved preferences and learning progress.
+
+Optional data is stored locally in the browser rather than being sent by the application to a central database.
+
+Further information is available on the Privacy & Storage page within the application.
+
+## Team and Individual Contributions
+
+The project was developed by three MSc Software Engineering students.
+
+### Daniel Lubiejewski – Team Leader
+
+- Project coordination and technical planning.
+- Shared Application Foundation and modular architecture.
+- Application routing, navigation and breadcrumbs.
+- Shared header, footer and responsive styling.
+- Home page and informational pages.
+- Accessibility preferences and Settings.
+- Privacy & Storage Choice and shared storage services.
+- Functional and accessibility testing of the Shared Foundation.
+- Coordination of module integration and final content refinement.
+
+### Temitope Olowosale
+
+- Initial project documentation.
+- Contribution to shared design decisions.
+- Review of the Shared Application Foundation.
+- Lesson Library and individual lesson views.
+- Educational content for all four learning topics.
+- Lesson filtering and module integration.
+
+### Franz-Josef Ayestaran
+
+- Wireframes and high-fidelity prototype.
+- Contribution to shared design decisions.
+- Interactive quizzes and quiz data.
+- Answer validation, scoring and feedback.
+- Quiz Results.
+- My Progress.
+- Progress storage and integration with shared storage and routing services.
+
+All three team members contributed to discussions about project scope, accessibility, privacy and interface design.
+
+Individual contributions are supported by the repository's source files, commit history, pull requests and project documentation.
+
+## Development and Collaboration
+
+Development was managed through GitHub using separate feature branches and pull requests.
+
+The Shared Application Foundation was developed first to provide a common structure for the remaining modules. Team members then developed their assigned features before integrating them into the main application.
+
+Our development process included:
+
+- Defined individual responsibilities.
+- Modular feature development.
+- Descriptive commit messages.
+- Pull requests and coordinated integration.
+- Functional and accessibility testing.
+- Regression checks following changes.
+- Team communication through Canvas, WhatsApp and meetings.
+
+We used Conventional Commits-style prefixes to keep the development history clear, including `feat:`, `fix:`, `docs:`, `refactor:`, `chore:` and `test:`.
+
+The planned development phase concluded with the integration of all learning modules and the final refinement of the shared informational pages.
+
+## Running the Application Locally
+
+The application uses JavaScript ES Modules and should be opened through a local web server.
 
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/lubiejewskidaniel/RT2Pro.git
+cd RT2Pro
 ```
 
-Open the `RT2Pro` folder in VS Code.
+### 2. Start a local server
 
-### 2. Install Live Server
+Using Python:
 
-In VS Code, open Extensions and install **Live Server** if you do not already have it.
+```bash
+python -m http.server 8080
+```
 
-No `npm install` is needed for the current application.
+Open the following address in your browser:
 
-### 3. Start the application
+http://localhost:8080/
 
-Right-click `index.html` and select **Open with Live Server**.
+Alternatively, open the project in Visual Studio Code and use the Live Server extension to serve `index.html`.
 
-The application should open in your browser.
+No npm installation, external project dependencies or build process is required.
+
+## Application Routes
+
+| Route             | View                     |
+| ----------------- | ------------------------ |
+| `#home`           | Home                     |
+| `#lessons`        | Lesson Library           |
+| `#lesson/:slug`   | Individual lesson        |
+| `#quiz/:slug`     | Interactive quiz         |
+| `#progress`       | My Progress              |
+| `#settings`       | Settings                 |
+| `#about`          | About 4Learn             |
+| `#accessibility`  | Accessibility Statement  |
+| `#privacy`        | Privacy & Storage        |
+| `#privacy-choice` | Privacy & Storage Choice |
+
+Quiz Results are displayed after completing a quiz.
+
+Available lesson identifiers:
+
+- `online-safety`
+- `privacy`
+- `phishing`
+- `ai`
 
 For example:
 
-```text
-http://127.0.0.1:5000/
-```
+https://lubiejewskidaniel.github.io/RT2Pro/#lesson/online-safety
 
-Your port may be different depending on your Live Server settings.
+## Testing and Evaluation
 
-### 4. Check the navigation
+Testing was carried out throughout development to identify issues before and during integration.
 
-You should be able to move between:
+The testing approach included:
 
-- Home
-- Lessons
-- My Progress
-- Settings
+- Functional and navigation testing.
+- Responsive layout and browser zoom checks.
+- Keyboard navigation and focus management.
+- Colour contrast verification.
+- Accessibility preference testing.
+- Privacy and storage testing.
+- Basic screen reader testing.
+- Lighthouse accessibility evaluation.
+- Regression testing.
 
-The following routes are also available for development and integration:
+A total of 61 test cases were documented for the Shared Application Foundation before full application integration.
 
-```text
-#home
-#lessons
-#lesson/online-safety
-#quiz/online-safety
-#progress
-#settings
-```
+The Home page and three informational pages achieved Lighthouse accessibility scores of 100/100 during pre-integration testing.
 
-The lesson and quiz routes currently display temporary content. This is intentional.
+These results relate to the tested pages and conditions and should not be interpreted as evidence of full WCAG conformance.
 
-An invalid address such as `#something` should display the Page Not Found view.
+Development test notes and screenshots are available in:
 
-**Current limitation:** A route such as `#lesson/anything` will also display a temporary lesson view. The router currently checks the URL structure, not whether the requested lesson exists.
+[docs/Tests/](./docs/Tests/)
 
-Content validation will be added when the actual lesson and quiz data are connected.
+The final integrated evaluation focuses on how well the independently developed modules work together, including functionality, accessibility and privacy.
 
----
+Final evaluation results are to be documented in the individual assessment report and supporting submission materials.
 
-## Development and Collaboration
+## Deployment
 
-We are working on the same application, so keeping changes organised is important.
+4Learn is deployed through GitHub Pages from the `main` branch.
 
-The goal is to let everyone develop their own features without accidentally breaking the shared application.
+| Deployment information          | Details                |
+| ------------------------------- | ---------------------- |
+| Hosting                         | GitHub Pages           |
+| Application type                | Static web application |
+| Deployment branch               | `main`                 |
+| Integrated application baseline | `0b6e1cd`              |
+| Deployment date                 | 13 December 2026       |
 
-### 1. Shared Foundation Ownership
+The application does not require a dedicated application server or database.
 
-Daniel is responsible for maintaining the shared foundation.
+**Live application:** https://lubiejewskidaniel.github.io/RT2Pro/
 
-The following files and folders should not be edited by other team members without discussing the proposed changes with Daniel first:
+## Current Limitations
 
-```text
-index.html
+4Learn is a university educational prototype rather than a production-ready platform.
 
-src/main.js
+Current limitations include:
 
-src/components/
+- English-only interface and educational content.
+- Four available learning topics.
+- Progress stored locally without synchronisation between devices.
+- A single storage choice covering preferences and learning progress.
+- Dependence on browser storage availability.
+- Limited testing across different browsers and assistive technologies.
+- No established full WCAG 2.2 Level AA conformance.
+- Limited evaluation involving representative users.
 
-src/core/router.js
+Further testing may identify additional areas for improvement.
 
-src/i18n/en.js
+## Future Improvements
 
-src/styles/
-```
+Possible future improvements include:
 
-This includes changes to the header, navigation, router, breadcrumbs, shared CSS, design tokens and global application behaviour.
+- Multilingual support.
+- Additional learning topics and quizzes.
+- More detailed learning progress and feedback.
+- Separate storage choices for preferences and progress.
+- Improved handling of browser storage failures.
+- Automated regression testing.
+- Wider accessibility and assistive technology testing.
+- Usability evaluation involving the intended users.
 
-**The one exception is:**
-
-```text
-src/core/register-feature-routes.js
-```
-
-This file is intended for connecting completed feature modules to the application.
-
-Team members may update it when connecting their own modules, but changes should be coordinated to avoid merge conflicts or accidentally replacing another person's route registration.
-
-Please do not use this exception as a reason to change unrelated routes or shared application logic.
-
-If you think something in the foundation needs changing, just raise it in the group. Daniel can review it and make the change where needed.
-
-This is not intended to restrict anyone's contribution. It is simply to avoid several people changing the same core files at once.
-
-### 2. Working on Your Own Module
-
-Team members can start developing their assigned features immediately.
-
-Please keep feature-specific code inside the relevant folder:
-
-```text
-src/features/lessons/
-src/features/quiz/
-src/features/progress/
-```
-
-For example, work on the quiz system should mainly remain inside `src/features/quiz/`.
-
-There is no need to modify the shared router or rebuild the header and navigation for each feature.
-
-Each feature should work with the existing layout rather than creating its own separate application structure.
-
-If your module needs new shared text, CSS or another change outside your folder, discuss it with Daniel first.
-
-### 3. Connecting Your Module to the Router
-
-All feature routes are registered in:
-
-```text
-src/core/register-feature-routes.js
-```
-
-This file currently contains temporary views.
-
-For example, the application already recognises:
-
-```text
-#lesson/online-safety
-#quiz/phishing
-```
-
-The router passes the part after `lesson/` or `quiz/` to the relevant rendering function as `params.slug`.
-
-Once your module is ready, its temporary view can be replaced with the real implementation.
-
-A simple example of a feature rendering function would be:
-
-```javascript
-export function renderLesson(appView, params) {
-	const title = document.createElement("h1");
-	title.textContent = `Lesson: ${params.slug}`;
-
-	appView.replaceChildren(title);
-}
-```
-
-This is only an example of the expected integration approach, not the final lesson implementation.
-
-When connecting the module, the feature registration file would import the rendering function and call it from the appropriate route:
-
-```javascript
-import { renderLesson } from "../features/lessons/lesson-view.js";
-
-registerRoute(
-	"lesson/:slug",
-	(params) => renderLesson(appView, params),
-	en.navigation.lessons,
-);
-```
-
-The example assumes your module exports `renderLesson()` from `lesson-view.js`. You can organise files inside your own feature folder as needed, provided the integration is clear.
-
-**Please remember:**
-
-- Keep the shared router unchanged.
-- Use the existing `appView` container.
-- Use the route parameters passed to your rendering function.
-- Do not recreate the whole page, header or footer inside your module.
-- Avoid changing routes belonging to other modules.
-- Coordinate edits to `register-feature-routes.js` with the team.
-
-The same general approach applies to quiz and progress views.
-
-### 4. Shared Styling
-
-The common application styles are already available in:
-
-```text
-src/styles/tokens.css
-src/styles/base.css
-src/styles/layout.css
-```
-
-Please use the existing design as a starting point.
-
-The application currently uses a dark background, gold accents, cream headings and clear body text.
-
-Avoid introducing completely different colours, fonts or layouts for individual modules.
-
-Feature-specific styling can be added within your own module folder where appropriate. Keep it scoped to your feature so it does not unexpectedly affect other parts of the application.
-
-Changes to the shared CSS should be discussed with Daniel.
-
-### 5. Interface Text
-
-Common interface text is stored in:
-
-```text
-src/i18n/en.js
-```
-
-We are keeping text centralised to make the application easier to maintain and support possible localisation in the future.
-
-The MVP is English-only.
-
-If your module needs additional shared labels, buttons or messages in `en.js`, let Daniel know what needs adding.
-
-You can keep lesson content and quiz questions in dedicated data files inside your own feature folder, rather than mixing educational content into the shared interface text file.
-
-### 6. Git Branches and Pull Requests
-
-Please work on your own branch rather than making changes directly to the shared foundation branch.
-
-Start by updating your local copy of the shared foundation:
-
-```bash
-git switch feat/shared-foundation
-git pull origin feat/shared-foundation
-```
-
-Then create a branch for your feature.
-
-For example:
-
-```bash
-git switch -c feat/quiz-module
-```
-
-Work on your module, test it and make clear commits.
-
-When ready, push your branch:
-
-```bash
-git push -u origin feat/quiz-module
-```
-
-Then open a pull request targeting `feat/shared-foundation` for review and integration.
-
-The branch names above are examples. Choose a name that matches the feature you are working on.
-
-Please do not merge changes into the shared foundation without review and agreement.
-
-If another team member has updated the foundation while you were developing your module, bring those changes into your feature branch before integration and check that your work still functions correctly.
-
-### 7. Commit Convention
-
-The project follows the Conventional Commits standard to maintain a clear and professional Git history.
-
-Common commit prefixes:
-
-| Prefix      | Usage                                             |
-| ----------- | ------------------------------------------------- |
-| `feat:`     | New feature implementation                        |
-| `fix:`      | Bug fixes                                         |
-| `refactor:` | Code restructuring without changing functionality |
-| `chore:`    | Configuration or organisational changes           |
-| `docs:`     | Documentation updates                             |
-| `test:`     | Test-related changes                              |
-
-Examples:
-
-```bash
-feat: add quiz results page
-fix: correct progress calculation
-docs: update README for MVP delivery
-refactor: simplify lesson navigation
-chore: update project configuration
-test: add quiz validation tests
-```
-
-Commit messages should be clear, descriptive and focused on one logical change.
-
-Implementation changes, tests and documentation should be committed separately where practical.
-
-Each team member is expected to make identifiable contributions through their own GitHub commits and pull requests where appropriate.
-
-### 8. Testing Your Work
-
-Please test your feature before asking for integration.
-
-At a minimum, check that:
-
-- The feature displays the expected content.
-- Its navigation works correctly.
-- No JavaScript errors appear in the browser Console.
-- The feature works with the shared layout.
-- It can be used with a keyboard.
-- It remains usable on smaller screens.
-- It does not break other parts of the application.
-
-If your change affects existing functionality, repeat the relevant checks to make sure nothing has stopped working.
-
-This is called **regression testing**.
-
-Test notes and useful screenshots should be saved under `docs/Tests/`, following the existing documentation approach.
-
-The shared foundation already has documented router tests RT-01 to RT-14. Feature-specific tests can be organised separately.
-
-### 9. Communication
-
-We are a small team, so there is no need to make the development process unnecessarily complicated.
-
-However, communication is important when different features depend on each other.
-
-Please use the group chat for quick updates, questions and decisions, with important agreements also recorded in the appropriate project documentation or agreed university communication channel.
-
-In particular, let the team know when:
-
-- You are ready to connect your module.
-- You need a change to shared code.
-- You have found a bug in the foundation.
-- Your feature depends on another person's work.
-- You are planning to modify the shared route registration file.
-
-The aim is to keep everyone moving without creating unnecessary conflicts.
-
----
-
-## Current Limitations and Planned Integration Work
-
-The shared foundation is functional, but some areas will still need work as the project develops.
-
-These include:
-
-- Replacing temporary lesson, quiz and progress views with actual modules.
-- Validating lesson and quiz identifiers against real content data.
-- Replacing temporary breadcrumb labels with proper lesson titles.
-- Connecting quiz results and progress tracking.
-- Implementing the agreed browser storage and privacy controls.
-- Completing the planned accessibility and personalisation features.
-- Carrying out further integration and accessibility testing.
-
-Daniel will continue maintaining the foundation while the other team members work on their assigned modules.
-
-Where an issue depends on a particular feature, it can be addressed during integration rather than delaying everyone's work.
+These improvements are outside the current assignment scope.
 
 ## Project Documentation
 
-Detailed project documentation is maintained separately from the README.
+Supporting documentation is available in the [docs](./docs/) directory.
 
-The documentation records the project's design decisions, user needs, accessibility considerations, responsible technology principles, technical approach, development process and project limitations.
+The documentation and GitHub development history provide evidence of architectural decisions, project planning, individual contributions and testing.
 
-The README provides an overview of the project and practical guidance for the team, while the detailed documentation provides supporting information about how the project was designed and developed.
+Further critical analysis and reflection are provided through the individual assessment reports.
 
-Current shared foundation test notes and screenshots can be found in:
+## Academic Context
 
-```text
-docs/Tests/
-```
+- **University:** University of Hertfordshire
+- **Programme:** MSc Software Engineering
+- **Module:** Responsible Technology 2 (7WCM2028)
+- **Assignment:** Production of an Accessible Artefact
+- **Academic Year:** 2026/27
 
-## Future Enhancements
+---
 
-The following features are outside the current MVP scope but could be considered for future development:
+**4Learn – Learn. Practise. Grow.**
 
-- Multilingual support and localisation
-- Additional digital-skills lessons and quizzes
-- More advanced progress and learning features
-- Expanded personalisation and accessibility options
-- Potential development of the platform as a SaaS solution for organisations and workplace training
-
-These features are not required for the current MVP and would be considered based on future requirements, available time and user needs.
+Developed as a collaborative university project, 2026.
